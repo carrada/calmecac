@@ -1,0 +1,33 @@
+Alonso-Robisco, A., & Carbó, J. M. (2022). Inteligencia artificial y finanzas: una alianza estratégica. Documentos Ocasionales, 2222, Banco de España.
+
+Altman, E. I. (1968). Financial ratios, discriminant analysis and the prediction of corporate bankruptcy. The Journal of Finance, 23(4), 589-609.
+
+Cao, L., Yang, Q., & Yu, P. S. (2021). Data science and AI in FinTech: an overview. International Journal Of Data Science And Analytics, 12(2), 81-99. https://doi.org/10.1007/s41060-021-00278-w
+
+Davenport, T. H., & Mittal, N. (2022). All-in on AI: How smart companies win big with artificial intelligence. Harvard Business Review Press.
+
+Fernandes, C. I., Ferreira, J. J. M., Veiga, P. M., Hu, Q., & Hughes, M. (2025). Dynamic capabilities as a moderator: Enhancing the international performance of SMEs with international entrepreneurial orientation. Review of Managerial Science, 19, 1073–1094. https://doi.org/10.1007/s11846-024-00784-8
+
+Gudigantala, N., Madhavaram, S., & Bicen, P. (2023). An AI decision-making framework for business value maximization. AI Magazine, 44(1), 67–84. https://doi.org/10.1002/aaai.12076
+
+Hernández-Linares, R., López-Fernández, M. C., García-Piqueres, G., Pina e Cunha, M., & Rego, A. (2024). How knowledge-based dynamic capabilities relate to firm performance: The mediating role of entrepreneurial orientation. Review of Managerial Science, 18, 2781–2813. https://doi.org/10.1007/s11846-023-00691-4
+
+Jorzik, P., Klein, S. P., Kanbach, D. K., & Kraus, S. (2024). AI-driven business model innovation: A systematic review and research agenda. Journal of Business Research, 182, Article 114764. https://doi.org/10.1016/j.jbusres.2024.114764
+
+Kokina, J., & Davenport, T. H. (2017). The emergence of artificial intelligence: How automation is changing auditing. Journal of Emerging Technologies in Accounting, 14(1), 115–122. https://doi.org/10.2308/jeta-51730
+
+Nájera Núñez, B. C., Blum Alcivar, H. M., López Coloma, R. V., & Villegas-Yagual, F. E. (2025). La inteligencia artificial en contabilidad y finanzas. Una revisión sistemática. RECIMUNDO, 9(2), 262–277. https://doi.org/10.26820/recimundo/9.(2).abril.2025.262-277
+
+Naranjo-Padilla, M. I., Herrera-Sánchez, M. J., & Coello-Panchana, A. J. (2024). Análisis bibliográfico del impacto de la transformación digital y tecnologías emergentes en la contabilidad actual, 2(1), 52–64. https://doi.org/10.70881/mcj/v2/n1/31
+
+Organización para la Cooperación y el Desarrollo Económicos (OCDE). (2024). Artificial intelligence, data and privacy. OECD Publishing. https://www.oecd.org
+
+Schwaeke, J., Peters, A., Kanbach, D. K., Kraus, S., & Jones, P. (2025). The new normal: The status quo of AI adoption in SMEs. Journal of Small Business Management, 63(3), 1297–1331. https://doi.org/10.1080/00472778.2024.2379999
+
+Segarra-Blasco, A., Tomàs-Porres, J., & Teruel, M. (2025). AI, robots and innovation in European SMEs. Small Business Economics, 65, 719–745. https://doi.org/10.1007/s11187-025-01017-2
+
+UNESCO. (2023). Orientación para el uso de la inteligencia artificial generativa en la educación y la investigación. UNESCO. https://unesdoc.unesco.org
+
+World Economic Forum. (2025). The future of jobs report 2025. World Economic Forum. https://www.weforum.org/reports/the-future-of-jobs-report-2025
+
+Yu, P., & Shen, H. (2025). AI for Finance: A Comprehensive Review. International Journal Of Artificial Intelligence For Science (IJAI4S), 1(1). https://doi.org/10.63619/ijais.v1i1.004

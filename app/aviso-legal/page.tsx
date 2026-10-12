@@ -3,12 +3,14 @@ import Link from "next/link"
 
 import { LegalIndex } from "@/components/legal-index"
 import { legalEntity } from "@/lib/legal"
+import { pageMetadata } from "@/lib/seo/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Aviso legal",
   description:
-    "Términos y exención amplia de responsabilidad de CALMECAC sobre el sitio, cursos, certificaciones, membresía, eventos y networking.",
-}
+    "Términos de CALMECAC sobre el sitio, cursos, certificaciones privadas, membresía, eventos y networking. La certificación no es un título oficial.",
+  path: "/aviso-legal",
+})
 
 export default function LegalNoticePage() {
   const { brand, legalName, address, legalEmail, updatedAt } = legalEntity

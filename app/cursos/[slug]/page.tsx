@@ -6,8 +6,11 @@ import { CourseHow } from "@/components/lms/course-how"
 import { Reading } from "@/components/lms/reading"
 import { StartCourseLink } from "@/components/lms/start-course-link"
 import { Syllabus } from "@/components/lms/syllabus"
+import { JsonLd } from "@/components/seo/json-ld"
 import { catalogCourses } from "@/lib/lms/catalog"
 import { getCourse } from "@/lib/lms/courses"
+import { breadcrumbSchema, courseSchema, graph } from "@/lib/seo/schema"
+import { pageMetadata } from "@/lib/seo/site"
 import { toSyllabus } from "@/lib/lms/types"
 
 export const instant = false
@@ -19,9 +22,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const course = getCourse(slug)
-  if (course) return { title: course.title, description: course.summary }
+  if (course) {
+    return pageMetadata({
+      title: course.title,
+      description: course.summary,
+      path: `/cursos/${course.slug}`,
+    })
+  }
   const listed = catalogCourses.find((item) => item.slug === slug)
-  if (listed) return { title: listed.title, description: listed.focus }
+  if (listed) {
+    return pageMetadata({
+      title: listed.title,
+      description: listed.focus,
+      path: `/cursos/${listed.slug}`,
+    })
+  }
   return { title: "Curso" }
 }
 
@@ -37,6 +52,19 @@ export default async function CoursePage({
     if (!listed) notFound()
     return (
       <article className="mx-auto max-w-3xl px-5 py-14">
+        <JsonLd
+          data={graph(
+            breadcrumbSchema([
+              { name: "Cursos", path: "/cursos" },
+              { name: listed.title, path: `/cursos/${listed.slug}` },
+            ]),
+            courseSchema({
+              slug: listed.slug,
+              title: listed.title,
+              description: `${listed.focus} Duración: ${listed.duration}.`,
+            }),
+          )}
+        />
         <p className="text-sm text-ink-soft">
           <Link href="/cursos" className="hover:text-ink">
             Cursos
@@ -73,6 +101,23 @@ export default async function CoursePage({
 
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:py-16">
+      <JsonLd
+        data={graph(
+          breadcrumbSchema([
+            { name: "Cursos", path: "/cursos" },
+            { name: course.title, path: `/cursos/${course.slug}` },
+          ]),
+          courseSchema({
+            slug: course.slug,
+            title: course.title,
+            description: course.summary,
+            units: course.units.map((unit) => ({
+              title: unit.title,
+              modules: unit.modules.map((module) => ({ title: module.title })),
+            })),
+          }),
+        )}
+      />
       <div className="min-w-0">
         <p className="text-sm text-ink-soft">
           <Link href="/cursos" className="hover:text-ink">

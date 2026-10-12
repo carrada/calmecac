@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site"
+
+export const metadata: Metadata = pageMetadata({
   title: "Soporte",
   description:
-    "Dudas o ayuda con tu membresía: escribe a calmecacoficial@gmail.com de lunes a domingo, de 7:00 a. m. a 11:00 p. m.",
-}
+    "Dudas o ayuda con tu membresía de CALMECAC: escribe a calmecacoficial@gmail.com de lunes a domingo, de 7:00 a. m. a 11:00 p. m.",
+  path: "/soporte",
+})
 
 export default function SupportPage() {
   return (

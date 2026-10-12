@@ -2,6 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { CertificateForm } from "@/components/lms/certificate-form"
+import {
+  certificateAward,
+  type CertificateModule,
+} from "@/lib/lms/certificate"
 import { gradeQuiz } from "@/lib/lms/grade"
 import type { QuizQuestionPublic } from "@/lib/lms/types"
 import { PASSING_RATIO } from "@/lib/lms/progress"
@@ -16,26 +21,35 @@ export function Quiz({
   moduleSlug,
   quizIndex,
   questions,
+  finalExam = null,
 }: {
   unitSlug: string
   moduleSlug: string
   quizIndex: number
   questions: QuizQuestionPublic[]
+  finalExam?: { modules: CertificateModule[] } | null
 }) {
   const { courseSlug, progress, saveQuiz, clearQuiz } = useCourseProgress()
   const saved = progress.quizzes[`${unitSlug}/${moduleSlug}#${quizIndex}`]
   const [attempt, setAttempt] = useState(0)
   const percent = Math.round(PASSING_RATIO * 100)
+  const award =
+    finalExam && saved?.passed && !saved.closed
+      ? certificateAward(progress, finalExam.modules)
+      : null
 
   return (
     <section className="my-10 border border-line bg-paper-2 p-5 sm:p-6">
       <p className="text-xs font-semibold tracking-[0.16em] text-teal uppercase">
-        Examen de repaso · {percent}% para aprobar · {SECONDS_PER_QUESTION} s por pregunta
+        {finalExam ? "Examen final" : "Examen de repaso"} · {percent}% para aprobar ·{" "}
+        {SECONDS_PER_QUESTION} s por pregunta
       </p>
       {saved ? (
         <QuizReview
           questions={questions}
           saved={saved}
+          award={award}
+          courseSlug={courseSlug}
           onRetry={() => {
             clearQuiz(unitSlug, moduleSlug, quizIndex)
             setAttempt((value) => value + 1)
@@ -283,6 +297,8 @@ function shuffle(values: number[]) {
 function QuizReview({
   questions,
   saved,
+  award,
+  courseSlug,
   onRetry,
 }: {
   questions: QuizQuestionPublic[]
@@ -299,6 +315,8 @@ function QuizReview({
       explanation: string
     }>
   }
+  award: ReturnType<typeof certificateAward> | null
+  courseSlug: string
   onRetry: () => void
 }) {
   if (saved.closed) {
@@ -328,6 +346,27 @@ function QuizReview({
           · {saved.passed ? "Aprobado" : "Aún no alcanza el mínimo"}
         </span>
       </p>
+      {award?.ready ? (
+        <div className="mt-6 border border-teal bg-paper px-4 py-4">
+          <p className="font-serif text-2xl text-ink">Tu certificado está listo</p>
+          <p className="mt-2 text-sm leading-6 text-ink-soft">
+            Terminaste el curso y aprobaste el examen final.
+          </p>
+          <CertificateForm courseSlug={courseSlug} />
+        </div>
+      ) : null}
+      {award && !award.ready && award.reason === "exam" ? (
+        <p className="mt-6 border-l-2 border-amber pl-3 text-sm leading-6 text-ink">
+          Aprueba todas las partes del examen final para generar el certificado.
+        </p>
+      ) : null}
+      {award && !award.ready && award.reason === "modules" ? (
+        <p className="mt-6 border-l-2 border-amber pl-3 text-sm leading-6 text-ink">
+          {award.remaining === 1
+            ? "El examen final está aprobado. Termina el módulo que falta para generar el certificado."
+            : `El examen final está aprobado. Termina los ${award.remaining} módulos que faltan para generar el certificado.`}
+        </p>
+      ) : null}
       <ol className="mt-6 space-y-6">
         {questions.map((question, questionIndex) => {
           const result = saved.results.find((item) => item.id === question.id)

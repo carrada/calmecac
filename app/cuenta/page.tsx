@@ -3,16 +3,22 @@ import { redirect } from "next/navigation"
 import { Suspense } from "react"
 
 import { logout } from "@/app/auth/actions"
+import { CertificateForm } from "@/components/lms/certificate-form"
+import { certificateAward, certificateModules, certificateName } from "@/lib/lms/certificate"
 import { listCourses } from "@/lib/lms/courses"
 import { loadAccountProgress } from "@/lib/lms/progress-db"
 import { isModuleComplete } from "@/lib/lms/progress"
 import { quizCount } from "@/lib/lms/types"
 import { createClient } from "@/utils/supabase/server"
 
-export const metadata = {
+import { pageMetadata } from "@/lib/seo/site"
+
+export const metadata = pageMetadata({
   title: "Mi cuenta",
   description: "Tu sesión en CALMECAC.",
-}
+  path: "/cuenta",
+  index: false,
+})
 
 export default function CuentaPage() {
   return (
@@ -41,7 +47,9 @@ async function Cuenta() {
       <p className="mt-3 max-w-xl text-base leading-7 text-ink-soft">
         Esta página solo se abre si Auth confirma tu sesión. Cerrar sesión borra la cookie en este navegador.
       </p>
-      <CertificationProgress />
+      <CertificationProgress
+        defaultName={certificateName(String(data.user.user_metadata?.certificado_nombre ?? "")) ?? ""}
+      />
       <form action={logout} className="mt-8">
         <button
           type="submit"
@@ -54,7 +62,7 @@ async function Cuenta() {
   )
 }
 
-async function CertificationProgress() {
+async function CertificationProgress({ defaultName }: { defaultName: string }) {
   const account = await loadAccountProgress()
   if (account.status !== "ready") return null
 
@@ -76,7 +84,8 @@ async function CertificationProgress() {
       Object.keys(progress.reading).length > 0 ||
       Object.keys(progress.quizzes).length > 0
     if (!started) return []
-    return [{ slug: course.slug, title: course.title, done, total: modules.length }]
+    const award = certificateAward(progress, certificateModules(course))
+    return [{ slug: course.slug, title: course.title, done, total: modules.length, award }]
   })
 
   return (
@@ -94,6 +103,16 @@ async function CertificationProgress() {
               <span className="mt-1 block text-ink-soft">
                 {item.done} de {item.total} módulos completos
               </span>
+              {item.award.ready ? (
+                <CertificateForm courseSlug={item.slug} defaultName={defaultName} />
+              ) : null}
+              {!item.award.ready && item.award.reason === "modules" ? (
+                <p className="mt-3 text-sm leading-6 text-ink">
+                  {item.award.remaining === 1
+                    ? "El examen final está aprobado. Termina el módulo que falta para generar el certificado."
+                    : `El examen final está aprobado. Termina los ${item.award.remaining} módulos que faltan para generar el certificado.`}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>

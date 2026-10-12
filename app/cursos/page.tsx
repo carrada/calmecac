@@ -2,12 +2,14 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { catalogCourses } from "@/lib/lms/catalog"
+import { pageMetadata } from "@/lib/seo/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cursos Gratuitos",
   description:
-    "Cursos gratuitos de CALMECAC. El catálogo sigue creciendo.",
-}
+    "Cursos gratuitos de CALMECAC en finanzas y negocios. Hoy hay tres abiertos, y próximamente se suman más. Cada curso incluye unidades y un examen al cierre.",
+  path: "/cursos",
+})
 
 export default function CoursesPage() {
   return (

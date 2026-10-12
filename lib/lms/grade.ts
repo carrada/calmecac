@@ -1,7 +1,9 @@
 "use server"
 
+import { isFinalExamModule } from "./certificate"
 import { getModuleContent } from "./courses"
-import { isPassing, type SavedQuiz } from "./progress"
+import { isPassing, quizKey, type SavedQuiz } from "./progress"
+import { saveAccountProgress } from "./progress-db"
 
 export type GradeResponse =
   | ({ ok: true } & SavedQuiz)
@@ -61,12 +63,28 @@ export async function gradeQuiz(input: {
   })
   const correct = results.filter((result) => result.correct).length
   const total = results.length
+  const passed = input.closed ? false : isPassing(correct, total)
+
+  if (passed && isFinalExamModule(found.module.slug, found.module.title)) {
+    await saveAccountProgress(input.courseSlug, {
+      reading: {},
+      quizzes: {
+        [quizKey(input.unitSlug, input.moduleSlug, input.quizIndex)]: {
+          correct,
+          total,
+          passed: true,
+          closed: false,
+          results,
+        },
+      },
+    })
+  }
 
   return {
     ok: true,
     correct,
     total,
-    passed: input.closed ? false : isPassing(correct, total),
+    passed,
     closed: Boolean(input.closed),
     results,
   }

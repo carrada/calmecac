@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site"
+
+export const metadata: Metadata = pageMetadata({
   title: "Reglas del examen",
   description:
-    "Cómo funciona el examen de CALMECAC: 45 segundos, una pregunta por pantalla, cierre si sales de la página y opciones en orden distinto.",
-}
+    "El examen de CALMECAC muestra una pregunta, dura 45 segundos y se cierra si sales de la página tres veces. Hace falta el 70% para aprobar. No se permite resolverlo con inteligencia artificial.",
+  path: "/reglas-del-examen",
+})
 
 const rules = [
   {

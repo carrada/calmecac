@@ -1,7 +1,7 @@
 ---
 title: 'Gestión del Capital de Trabajo: La sangre del negocio'
 summary: 'Gestión del Capital de Trabajo: La sangre del negocio'
-durationMinutes: 20
+durationMinutes: 40
 order: 3
 ---
 
@@ -27,36 +27,42 @@ Retrasar pagos indiscriminadamente destruye la cadena de suministro. La clave es
 ### El Impacto Directivo
 Optimizar estas tres palancas libera cantidades masivas de efectivo que pueden usarse para crecer sin necesidad de pedir deuda externa. Al eficientar estos ciclos, el CFO de Bafar logró bajar el capital de trabajo de la compañía aproximadamente un 38%, lo que se tradujo en liberar casi 650 millones de pesos.
 
----
-
-### Quiz de Repaso: Módulo 3.3
-
 ```quiz
 - id: p1
-  prompt: En un entorno de desabasto en la cadena de suministro global, ¿qué decisión estratégica en el manejo de inventarios demostró ser exitosa para mantener las ventas, según el caso de Helvex?
+  prompt: >-
+    En un entorno de desabasto en la cadena de suministro global, ¿qué decisión
+    estratégica en el manejo de inventarios demostró ser exitosa para mantener las
+    ventas, según el caso de Helvex?
   choices:
-  - Liquidar todo el inventario con descuentos del 80%.
-  - Ejecutar un plan de protección de inventarios de material de importación por anticipado, asegurando el nivel de servicio de la planta.
-  - Cancelar las compras de importación y vender exclusivamente bajo pedido.
-  - Eliminar los almacenes físicos y usar dropshipping.
+    - Liquidar todo el inventario con descuentos del 80%.
+    - >-
+      Ejecutar un plan de protección de inventarios de material de importación por
+      anticipado, asegurando el nivel de servicio de la planta.
+    - Cancelar las compras de importación y vender exclusivamente bajo pedido.
+    - Eliminar los almacenes físicos y usar dropshipping.
   answer: 1
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 - id: p2
-  prompt: ¿Qué herramientas implementan los CFOs modernos para optimizar y asegurar sus Cuentas por Cobrar?
+  prompt: >-
+    ¿Qué herramientas implementan los CFOs modernos para optimizar y asegurar sus
+    Cuentas por Cobrar?
   choices:
-  - Contratación masiva de cobradores telefónicos manuales.
-  - Plataformas digitales para acortar plazos de facturación/cobranza y seguros de crédito para mantener la cartera vencida en mínimos históricos.
-  - Dejar de vender a crédito bajo ninguna circunstancia.
-  - Perdonar la deuda a todos los clientes a los 90 días.
+    - Contratación masiva de cobradores telefónicos manuales.
+    - >-
+      Plataformas digitales para acortar plazos de facturación/cobranza y seguros de
+      crédito para mantener la cartera vencida en mínimos históricos.
+    - Dejar de vender a crédito bajo ninguna circunstancia.
+    - Perdonar la deuda a todos los clientes a los 90 días.
   answer: 1
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 - id: p3
-  prompt: ¿Cuál es el impacto financiero directo de una reducción drástica (ej. 38%) en el Capital de Trabajo de una empresa, como ocurrió en Grupo Bafar?
+  prompt: >-
+    ¿Cuál es el impacto financiero directo de una reducción drástica (ej. 38%) en el
+    Capital de Trabajo de una empresa, como ocurrió en Grupo Bafar?
   choices:
-  - El despido inmediato del equipo de contabilidad.
-  - El incremento automático de las tasas de interés bancarias.
-  - La liberación de efectivo (ej. casi 650 millones de pesos) que queda disponible para la empresa sin necesidad de emitir deuda.
-  - La pérdida del control accionario de la compañía.
+    - El despido inmediato del equipo de contabilidad.
+    - El incremento automático de las tasas de interés bancarias.
+    - >-
+      La liberación de efectivo (ej. casi 650 millones de pesos) que queda disponible
+      para la empresa sin necesidad de emitir deuda.
+    - La pérdida del control accionario de la compañía.
   answer: 2
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 ```

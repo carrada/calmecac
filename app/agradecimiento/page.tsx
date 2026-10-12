@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site"
+
+export const metadata: Metadata = pageMetadata({
   title: "Agradecimiento",
-  description:
-    "Agradecimiento a las personas que protegen el servicio de CALMECAC.",
-}
+  description: "Agradecimiento a las personas que protegen el servicio de CALMECAC.",
+  path: "/agradecimiento",
+  index: false,
+})
 
 export default function ThanksPage() {
   return (

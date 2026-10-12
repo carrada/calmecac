@@ -5,6 +5,7 @@ import { Suspense } from "react"
 import { CourseStartGate } from "@/components/lms/course-start-gate"
 import { catalogCourses } from "@/lib/lms/catalog"
 import { getCourse } from "@/lib/lms/courses"
+import { pageMetadata } from "@/lib/seo/site"
 import { flattenModules } from "@/lib/lms/types"
 
 export const instant = false
@@ -18,8 +19,13 @@ export async function generateMetadata({
   const course = getCourse(slug)
   const listed = catalogCourses.find((item) => item.slug === slug)
   const title = course?.title ?? listed?.title
-  if (!title) return { title: "Iniciar curso" }
-  return { title: `Iniciar ${title}` }
+  if (!title) return { title: "Iniciar curso", robots: { index: false, follow: false } }
+  return pageMetadata({
+    title: `Iniciar ${title}`,
+    description: `Antes de abrir ${title} revisas cómo estudiar y las reglas del examen.`,
+    path: `/cursos/${slug}/iniciar`,
+    index: false,
+  })
 }
 
 export default async function StartCoursePage({

@@ -2,12 +2,14 @@ import type { Metadata } from "next"
 
 import { LegalIndex } from "@/components/legal-index"
 import { legalEntity } from "@/lib/legal"
+import { pageMetadata } from "@/lib/seo/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Aviso de privacidad",
   description:
-    "Aviso de privacidad integral de CALMECAC sobre el tratamiento de datos personales en el sitio, cursos, certificaciones, membresía y eventos.",
-}
+    "Aviso de privacidad de CALMECAC sobre el tratamiento de datos personales en el sitio, cursos, certificaciones, membresía y eventos.",
+  path: "/aviso-de-privacidad",
+})
 
 export default function PrivacyNoticePage() {
   const { brand, legalName, address, privacyEmail, updatedAt } = legalEntity

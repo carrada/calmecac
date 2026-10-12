@@ -1,9 +1,8 @@
 ---
 title: 'Sesgos cognitivos del CFO: Por qué los directivos toman malas decisiones financieras'
-summary: 'Sesgos cognitivos del CFO: Por qué los directivos toman malas decisiones
-  financieras'
-durationMinutes: 20
-order: 2
+summary: 'Sesgos cognitivos del CFO: Por qué los directivos toman malas decisiones financieras'
+durationMinutes: 40
+order: 3
 ---
 
 # Módulo 4.3: Sesgos cognitivos del CFO: Por qué los directivos toman malas decisiones financieras
@@ -22,7 +21,7 @@ Ocurre cuando el directivo confía demasiado en la primera pieza de información
 #### 2. Exceso de Confianza y Sesgo de Optimismo (Overconfidence)
 Los ejecutivos tienden a sobreestimar sus habilidades y subestimar los riesgos. Esto lleva a proyectar flujos de caja futuros con un crecimiento de ventas poco realista y a minimizar los costos de posibles contingencias. Es el sesgo responsable de la mayoría de los fracasos en Fusiones y Adquisiciones (M&A).
 
-**La Cura Analítica:** Un CFO mitiga el exceso de optimismo cuestionando objetivamente la cartera de clientes y los riesgos asociados. Mediante análisis de datos, el directivo debe responder preguntas clave con base matemática: ¿Qué proyectos están en riesgo y qué repercusión financiera tendrán en el negocio?
+**La Cura Analítica:** Un CFO mitiga el exceso de optimismo cuestionando objetivamente la cartera de clientes y los riesgos asociados. Mediante análisis de datos, el directivo debe responder preguntas clave con base matemática: ¿Qué proyectos están en riesgo y qué repercusión financiera tendrán en el negocio? 
 
 #### 3. Sesgo de Confirmación
 Es la tendencia a buscar, interpretar y recordar información que confirma nuestras ideas preconcebidas, ignorando deliberadamente los datos que nos contradicen. Si un directivo quiere aprobar un "proyecto mascota", pedirá a su equipo que manipule el modelo financiero hasta que la Tasa Interna de Retorno (TIR) parezca atractiva.
@@ -32,36 +31,43 @@ Es la tendencia a buscar, interpretar y recordar información que confirma nuest
 ### El Rol del CFO como "Abogado del Diablo"
 El Director Financiero moderno debe actuar como el contrapeso racional del Director General (CEO) y del equipo comercial. Su trabajo es exigir evidencia, modelar el peor escenario posible (Stress Testing) y garantizar que cada decisión de asignación de capital esté respaldada por una arquitectura de datos sólida.
 
----
-
-### Quiz de Repaso: Módulo 4.3
-
 ```quiz
 - id: p1
-  prompt: ¿Qué sesgo cognitivo se presenta cuando un directivo aprueba el presupuesto de un departamento basándose casi exclusivamente en lo que gastaron el año pasado, en lugar de evaluar sus necesidades actuales?
+  prompt: >-
+    ¿Qué sesgo cognitivo se presenta cuando un directivo aprueba el presupuesto de un
+    departamento basándose casi exclusivamente en lo que gastaron el año pasado, en
+    lugar de evaluar sus necesidades actuales?
   choices:
-  - Sesgo de Confirmación.
-  - Sesgo de Anclaje.
-  - Sesgo de Optimismo.
-  - Sesgo de Retrospectiva.
+    - Sesgo de Confirmación.
+    - Sesgo de Anclaje.
+    - Sesgo de Optimismo.
+    - Sesgo de Retrospectiva.
   answer: 1
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 - id: p2
-  prompt: Para evitar basar las decisiones en el exceso de optimismo o intuición humana, ¿qué tipo de datos deben respaldar las decisiones financieras en un entorno empresarial cambiante?
+  prompt: >-
+    Para evitar basar las decisiones en el exceso de optimismo o intuición humana, ¿qué
+    tipo de datos deben respaldar las decisiones financieras en un entorno empresarial
+    cambiante?
   choices:
-  - Exclusivamente las opiniones del consejo de administración.
-  - Datos precisos y exhaustivos gestionados a través de sistemas modernos (ej. integrando machine learning).
-  - Supuestos cualitativos del departamento de mercadotecnia.
-  - El presupuesto histórico de los últimos 20 años sin ajustes.
+    - Exclusivamente las opiniones del consejo de administración.
+    - >-
+      Datos precisos y exhaustivos gestionados a través de sistemas modernos (ej.
+      integrando machine learning).
+    - Supuestos cualitativos del departamento de mercadotecnia.
+    - El presupuesto histórico de los últimos 20 años sin ajustes.
   answer: 1
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 - id: p3
-  prompt: ¿Cómo ayuda un "modelo de datos unificado" a combatir el Sesgo de Confirmación dentro de la empresa?
+  prompt: >-
+    ¿Cómo ayuda un "modelo de datos unificado" a combatir el Sesgo de Confirmación
+    dentro de la empresa?
   choices:
-  - Permitiendo que cada departamento esconda sus gastos operativos en cuentas secretas.
-  - Ocultando la información financiera al equipo comercial.
-  - Presentando la misma fuente de verdad a todas las áreas, evitando problemas de integridad o la manipulación (cherry-picking) en la compilación de datos.
-  - Aprobando automáticamente cualquier proyecto que el Director General sugiera.
+    - >-
+      Permitiendo que cada departamento esconda sus gastos operativos en cuentas
+      secretas.
+    - Ocultando la información financiera al equipo comercial.
+    - >-
+      Presentando la misma fuente de verdad a todas las áreas, evitando problemas de
+      integridad o la manipulación (cherry-picking) en la compilación de datos.
+    - Aprobando automáticamente cualquier proyecto que el Director General sugiera.
   answer: 2
-  explanation: La opción correcta es la que sostiene el criterio del módulo.
 ```

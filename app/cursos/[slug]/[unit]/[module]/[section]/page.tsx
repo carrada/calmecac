@@ -7,8 +7,12 @@ import { Quiz } from "@/components/lms/quiz"
 import { Reading } from "@/components/lms/reading"
 import { Syllabus } from "@/components/lms/syllabus"
 import { UnitProgress } from "@/components/lms/unit-progress"
+import { JsonLd } from "@/components/seo/json-ld"
+import { certificateModules, isFinalExamModule } from "@/lib/lms/certificate"
 import { getModuleContent, listSectionParams } from "@/lib/lms/courses"
 import { moduleSections } from "@/lib/lms/sections"
+import { breadcrumbSchema, graph, learningResourceSchema } from "@/lib/seo/schema"
+import { pageMetadata } from "@/lib/seo/site"
 import { flattenModules, quizCount, toSyllabus } from "@/lib/lms/types"
 
 export const instant = false
@@ -45,11 +49,15 @@ export async function generateMetadata({
   const { slug, unit, module, section } = await params
   const found = getModuleContent(slug, unit, module)
   const outline = found?.module.sections.find((item) => item.slug === section)
-  if (!found || !outline) return { title: "Sección" }
-  return {
+  if (!found || !outline) return { title: "Sección", robots: { index: false, follow: false } }
+  const path = `/cursos/${slug}/${unit}/${module}/${section}`
+  const description = `${outline.title}. Parte del curso gratuito ${found.course.title}, de CALMECAC.`
+  return pageMetadata({
     title: outline.title,
-    description: found.module.summary || found.course.summary,
-  }
+    description,
+    path,
+    index: outline.kind !== "quiz",
+  })
 }
 
 export default async function SectionPage({
@@ -113,8 +121,27 @@ export default async function SectionPage({
 
   const syllabus = toSyllabus(course)
 
+  const sectionPath = `/cursos/${course.slug}/${unit.slug}/${module.slug}/${section.slug}`
+
   return (
     <>
+    <JsonLd
+      data={graph(
+        breadcrumbSchema([
+          { name: "Cursos", path: "/cursos" },
+          { name: course.title, path: `/cursos/${course.slug}` },
+          { name: section.title, path: sectionPath },
+        ]),
+        learningResourceSchema({
+          name: section.title,
+          description: `${section.title}. Parte del curso gratuito ${course.title}, de CALMECAC.`,
+          path: sectionPath,
+          courseTitle: course.title,
+          coursePath: `/cursos/${course.slug}`,
+          kind: section.kind,
+        }),
+      )}
+    />
     <UnitProgress
       syllabus={syllabus}
       active={{ unit: unit.slug, module: module.slug, section: section.slug }}
@@ -143,7 +170,11 @@ export default async function SectionPage({
         <h1 className="mt-4 font-serif text-4xl leading-tight text-ink">{section.title}</h1>
         <p className="mt-3 text-sm text-teal">
           Sección {index + 1} de {sections.length}
-          {section.kind === "quiz" ? " · Examen de repaso" : ""}
+          {section.kind === "quiz"
+            ? isFinalExamModule(module.slug, module.title)
+              ? " · Examen final"
+              : " · Examen de repaso"
+            : ""}
         </p>
         <div className="mt-8 max-w-2xl">
           {section.markdown ? <Reading source={section.markdown} /> : null}
@@ -157,6 +188,11 @@ export default async function SectionPage({
                 prompt,
                 choices,
               }))}
+              finalExam={
+                isFinalExamModule(module.slug, module.title)
+                  ? { modules: certificateModules(course) }
+                  : null
+              }
             />
           ) : null}
           <ModuleToolbar

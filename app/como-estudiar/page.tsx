@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site"
+
+export const metadata: Metadata = pageMetadata({
   title: "Cómo estudiar",
   description:
-    "Cómo estudiar una certificación de CALMECAC con cuaderno, lápiz o pluma, o un pizarrón.",
-}
+    "Cómo estudiar una certificación de CALMECAC: una página del cuaderno por unidad, lápiz o pluma, o un pizarrón. Escribir a mano es el estudio.",
+  path: "/como-estudiar",
+})
 
 const tools = [
   {

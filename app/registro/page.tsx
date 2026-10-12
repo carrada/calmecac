@@ -4,11 +4,14 @@ import { AuthScreen } from "@/components/auth/auth-screen"
 import { RedirectIfSignedIn } from "@/components/auth/redirect-if-signed-in"
 import { RegisterForm } from "@/components/auth/register-form"
 import { safeNextPath } from "@/lib/auth/next-path"
+import { pageMetadata } from "@/lib/seo/site"
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Crear cuenta",
-  description: "Crea tu cuenta de CALMECAC.",
-}
+  description: "Crea tu cuenta de CALMECAC con un correo y una contraseña.",
+  path: "/registro",
+  index: false,
+})
 
 export default function RegistroPage({
   searchParams,

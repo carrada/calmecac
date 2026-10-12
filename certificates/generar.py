@@ -3,6 +3,7 @@
 
 Uso:
   python certificates/generar.py \\
+    --nombre "Nombre de la persona" \\
     --curso "Nombre del curso" \\
     --calificacion "9.0" \\
     --serie "CAL-2026-000001"
@@ -33,9 +34,10 @@ def latex_text(value: str) -> str:
     return "".join(escaped)
 
 
-def write_data(curso: str, calificacion: str, serie: str) -> None:
+def write_data(nombre: str, curso: str, calificacion: str, serie: str) -> None:
     body = "\n".join(
         [
+            f"\\renewcommand{{\\Nombre}}{{{latex_text(nombre)}}}",
             f"\\renewcommand{{\\Curso}}{{{latex_text(curso)}}}",
             f"\\renewcommand{{\\Calificacion}}{{{latex_text(calificacion)}}}",
             f"\\renewcommand{{\\Serie}}{{{latex_text(serie)}}}",
@@ -47,16 +49,27 @@ def write_data(curso: str, calificacion: str, serie: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Genera el certificado CALMECAC en PDF.")
+    parser.add_argument("--nombre", required=True, help="Nombre de quien recibe el certificado")
     parser.add_argument("--curso", required=True, help="Nombre del curso")
     parser.add_argument("--calificacion", required=True, help="Calificación que se imprime")
     parser.add_argument("--serie", required=True, help="Número de serie de la certificación")
     args = parser.parse_args()
 
-    if not args.curso.strip() or not args.calificacion.strip() or not args.serie.strip():
-        print("Curso, calificación y número de serie son obligatorios.", file=sys.stderr)
+    if (
+        not args.nombre.strip()
+        or not args.curso.strip()
+        or not args.calificacion.strip()
+        or not args.serie.strip()
+    ):
+        print("Nombre, curso, calificación y número de serie son obligatorios.", file=sys.stderr)
         return 1
 
-    write_data(args.curso.strip(), args.calificacion.strip(), args.serie.strip())
+    write_data(
+        args.nombre.strip(),
+        args.curso.strip(),
+        args.calificacion.strip(),
+        args.serie.strip(),
+    )
     cache = ROOT / ".tex-cache"
     cache.mkdir(exist_ok=True)
     env = os.environ.copy()
