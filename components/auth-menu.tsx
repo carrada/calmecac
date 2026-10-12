@@ -6,7 +6,7 @@ import { logout } from "@/app/auth/actions"
 import { createClient } from "@/utils/supabase/server"
 
 const coursesLinkClass =
-  "hidden items-center justify-center rounded-full bg-scarlet px-4 py-2 text-sm font-semibold text-ink hover:bg-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scarlet md:inline-flex"
+  "hidden items-center justify-center whitespace-nowrap rounded-full bg-scarlet px-4 py-2 text-sm font-semibold text-ink hover:bg-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scarlet lg:inline-flex"
 
 export function AuthMenu() {
   return (

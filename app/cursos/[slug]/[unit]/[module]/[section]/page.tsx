@@ -6,6 +6,7 @@ import { ModuleToolbar } from "@/components/lms/module-toolbar"
 import { Quiz } from "@/components/lms/quiz"
 import { Reading } from "@/components/lms/reading"
 import { Syllabus } from "@/components/lms/syllabus"
+import { UnitProgress } from "@/components/lms/unit-progress"
 import { getModuleContent, listSectionParams } from "@/lib/lms/courses"
 import { moduleSections } from "@/lib/lms/sections"
 import { flattenModules, quizCount, toSyllabus } from "@/lib/lms/types"
@@ -110,15 +111,22 @@ export default async function SectionPage({
         }
       : { href: "/agradecimiento", title: "Agradecimiento" }
 
+  const syllabus = toSyllabus(course)
+
   return (
+    <>
+    <UnitProgress
+      syllabus={syllabus}
+      active={{ unit: unit.slug, module: module.slug, section: section.slug }}
+    />
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:py-14">
-      <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-auto">
+      <aside className="order-2 lg:sticky lg:top-32 lg:order-1 lg:max-h-[calc(100vh-9rem)] lg:self-start lg:overflow-auto">
         <Syllabus
-          syllabus={toSyllabus(course)}
+          syllabus={syllabus}
           active={{ unit: unit.slug, module: module.slug, section: section.slug }}
         />
       </aside>
-      <article className="min-w-0">
+      <article className="order-1 min-w-0 lg:order-2">
         <p className="text-sm text-ink-soft">
           <Link href="/cursos" className="hover:text-ink">
             Cursos
@@ -162,5 +170,6 @@ export default async function SectionPage({
         </div>
       </article>
     </div>
+    </>
   )
 }

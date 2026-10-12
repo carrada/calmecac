@@ -36,6 +36,14 @@ h3,
   font-size: 1.0625rem;
   line-height: 1.75;
   color: var(--color-ink);
+  overflow-wrap: break-word;
+}
+
+.reading img,
+.reading video,
+.reading svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .reading > :first-child {
