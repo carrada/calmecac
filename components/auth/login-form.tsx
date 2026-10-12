@@ -7,11 +7,12 @@ import { login } from "@/app/auth/actions"
 const fieldClass =
   "mt-2 w-full border-b border-line bg-transparent px-0 py-3 text-base text-ink outline-none focus:border-teal"
 
-export function LoginForm() {
+export function LoginForm({ next = "/cuenta" }: { next?: string }) {
   const [state, action, pending] = useActionState(login, null)
 
   return (
     <form action={action} autoComplete="on">
+      <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-semibold text-ink" htmlFor="login-email">
         Correo
         <input

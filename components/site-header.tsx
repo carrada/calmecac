@@ -28,12 +28,6 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center justify-self-end gap-3">
           <AuthMenu />
-          <Link
-            href="/cursos"
-            className="hidden items-center justify-center rounded-full bg-scarlet px-4 py-2 text-sm font-semibold text-ink hover:bg-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scarlet md:inline-flex"
-          >
-            Certificaciones gratis
-          </Link>
           <MobileNav />
         </div>
       </div>

@@ -16,23 +16,14 @@ const steps = [
   },
 ]
 
-const seats = [
-  "Analista financiero",
-  "Fundadora en etapa temprana",
-  "Egresado de contaduría",
-]
-
 export function Proof({
   asPage = false,
   showSteps = true,
-  showVoices = true,
 }: {
   asPage?: boolean
   showSteps?: boolean
-  showVoices?: boolean
 }) {
   const Title = asPage && showSteps ? "h1" : "h2"
-  const VoicesTitle = asPage && !showSteps ? "h1" : "h3"
 
   return (
     <section id="metodologia" className="scroll-mt-28 bg-paper-2">
@@ -55,32 +46,6 @@ export function Proof({
           ))}
         </ol>
           </>
-        ) : null}
-
-        {showVoices ? (
-        <div className={showSteps ? "mt-16" : ""}>
-          <VoicesTitle className="font-serif text-2xl text-ink sm:text-3xl">
-            Voces de la primera generación
-          </VoicesTitle>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-ink-soft">
-            Estos tres lugares quedan listos para testimonios reales. Todavía no
-            hay citas publicadas.
-          </p>
-          <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {seats.map((seat) => (
-              <li key={seat} className="min-h-44 border border-dashed border-line bg-paper p-5">
-                <p className="text-xs font-semibold tracking-[0.16em] text-teal uppercase">
-                  Testimonio próximo
-                </p>
-                <p className="mt-6 font-serif text-xl text-ink">{seat}</p>
-                <p className="mt-3 text-sm leading-6 text-ink-soft">
-                  Espacio reservado para una historia concreta de certificación
-                  o de un evento presencial.
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
         ) : null}
       </div>
     </section>

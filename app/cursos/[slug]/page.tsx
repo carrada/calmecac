@@ -2,11 +2,13 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
+import { CourseHow } from "@/components/lms/course-how"
 import { Reading } from "@/components/lms/reading"
+import { StartCourseLink } from "@/components/lms/start-course-link"
 import { Syllabus } from "@/components/lms/syllabus"
 import { catalogCourses } from "@/lib/lms/catalog"
 import { getCourse } from "@/lib/lms/courses"
-import { flattenModules, toSyllabus } from "@/lib/lms/types"
+import { toSyllabus } from "@/lib/lms/types"
 
 export const instant = false
 
@@ -46,10 +48,12 @@ export default async function CoursePage({
         <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
           {listed.title}
         </h1>
-        <p className="mt-4 text-lg leading-8 text-ink-soft">{listed.focus}</p>
+        <CourseHow />
+        <p className="mt-10 text-lg leading-8 text-ink-soft">{listed.focus}</p>
         <p className="mt-4 text-sm font-semibold text-ink">
           Duración: {listed.duration}
         </p>
+        <StartCourseLink slug={listed.slug} />
         <ol className="mt-8 space-y-3 text-base leading-7 text-ink">
           {listed.units.map((unit, index) => (
             <li key={unit} className="flex gap-3">
@@ -62,7 +66,6 @@ export default async function CoursePage({
     )
   }
 
-  const first = flattenModules(course)[0]
   const moduleCount = course.units.reduce(
     (total, unit) => total + unit.modules.length,
     0,
@@ -82,29 +85,12 @@ export default async function CoursePage({
         <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
           {course.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-ink-soft">{course.summary}</p>
+        <CourseHow />
+        <p className="mt-10 max-w-2xl text-lg leading-8 text-ink-soft">{course.summary}</p>
         <p className="mt-4 text-sm text-ink">
           {course.units.length} unidades · {moduleCount} módulos
         </p>
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-soft">
-          Entra para que el avance quede en tu cuenta. Cada examen muestra una
-          pregunta, dura 45 segundos y se cierra si sales de la página tres
-          veces.{" "}
-          <Link href="/reglas-del-examen" className="font-semibold text-teal hover:underline">
-            Reglas del examen
-          </Link>
-          .
-        </p>
-        {first ? (
-          <Link
-            href={`/cursos/${course.slug}/${first.unit.slug}/${first.module.slug}/${first.module.sections[0]?.slug ?? "lectura"}`}
-            className="mt-8 inline-flex rounded-full bg-scarlet px-5 py-3 text-sm font-semibold text-ink hover:bg-amber"
-          >
-            Empezar por {first.module.title}
-          </Link>
-        ) : (
-          <p className="mt-8 text-ink-soft">Este curso todavía no tiene módulos.</p>
-        )}
+        <StartCourseLink slug={course.slug} />
         {course.description ? (
           <div className="mt-12 max-w-2xl">
             <Reading source={course.description} />

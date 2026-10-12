@@ -13,7 +13,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <Solution asPage showMembership={false} />
-      <Proof showVoices={false} />
+      <Proof />
     </>
   )
 }

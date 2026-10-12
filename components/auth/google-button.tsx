@@ -1,9 +1,16 @@
 import { signInWithGoogle } from "@/app/auth/actions"
 
-export function GoogleButton({ from }: { from: "ingresar" | "registro" }) {
+export function GoogleButton({
+  from,
+  next = "/cuenta",
+}: {
+  from: "ingresar" | "registro"
+  next?: string
+}) {
   return (
     <form action={signInWithGoogle}>
       <input type="hidden" name="from" value={from} />
+      <input type="hidden" name="next" value={next} />
       <button
         type="submit"
         className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-line bg-paper px-5 py-3 text-sm font-semibold text-ink hover:border-teal"
