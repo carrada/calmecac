@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titlesec}
+
+\geometry{margin=2.4cm}
+\definecolor{teal}{HTML}{008080}
+\definecolor{scarlet}{HTML}{FF2400}
+\definecolor{amber}{HTML}{FFBF00}
+\definecolor{ink}{HTML}{102120}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=teal,
+  urlcolor=teal
+}
+\pagestyle{plain}
+\titleformat{\section}{\large\bfseries\color{teal}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+
+\begin{document}
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{teal}{\includegraphics[height=1.15cm]{../public/brand/wordmark.png}}\\[1.1em]
+{\LARGE\bfseries\color{ink} Protección de datos en el acceso a CALMECAC}\\[0.4em]
+{\large Nota técnica de la sesión de usuario}\\[0.3em]
+{\small 11 de octubre de 2026}
+\end{center}
+
+\section{Para qué existe este documento}
+
+CALMECAC guarda la cuenta de cada persona en Supabase Auth y deja que el sitio de Next.js solo maneje la sesión. Este texto explica qué dato viaja, qué control está escrito en el código y qué límite no se puede afirmar desde el repositorio.
+
+La clave que usa el navegador es la clave publicable del proyecto. Esa clave identifica al proyecto. No es una contraseña de base de datos y no autoriza, por sí sola, a leer las filas de otra persona.
+
+\section{Qué dato se trata}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item El correo y la contraseña los escribe la persona en \texttt{/ingresar}.
+  \item La contraseña se envía una vez, por una Server Action, al servicio Auth de Supabase. El sitio no la escribe en un archivo, no la mete en el repositorio y no la deja en el HTML.
+  \item Auth guarda un hash de la contraseña. El sitio nunca recibe ese hash de vuelta.
+  \item La sesión queda en cookies del navegador. Esas cookies llevan los tokens de acceso y de refresco, no el objeto completo del usuario.
+  \item \texttt{/cuenta} muestra el correo de la sesión ya validada. No muestra el token.
+\end{itemize}
+
+No se publicó el ejemplo que consulta \texttt{select()} sobre la tabla \texttt{todos}. Esa consulta devolvería todas las filas visibles para la clave publicable. En este proyecto esa tabla no existe: una petición anónima a \texttt{public.todos} responde que no está en el esquema. Aun así, el patrón se rechazó porque un \texttt{select()} sin filtro no es un control de acceso.
+
+\section{Controles que sí están en el código}
+
+\subsection{La sesión no se cree por leer la cookie}
+
+En cada petición que pasa por el proxy, y otra vez al abrir \texttt{/cuenta}, el servidor llama a \texttt{auth.getUser()}. Esa llamada comprueba el token con el servicio Auth. No basta con que el navegador presente una cookie: si el token no es válido, no hay usuario.
+
+El proxy también renueva la cookie cuando Auth rota el token, y copia a la respuesta las cabeceras \texttt{Cache-Control: private, no-store} que entrega la librería al escribir cookies. Así una respuesta con \texttt{Set-Cookie} no queda guardada en una caché compartida y servida a otra persona.
+
+\subsection{La cookie es deliberadamente estrecha}
+
+Cliente de navegador y cliente de servidor usan la misma codificación \texttt{tokens-only}. En la cookie van los tokens, no el perfil. Las opciones comunes son:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Opción & Valor \\
+\midrule
+\texttt{SameSite} & \texttt{Lax} \\
+\texttt{Path} & \texttt{/} \\
+\texttt{Secure} & sí, cuando el sitio corre en producción \\
+\texttt{HttpOnly} & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{SameSite=Lax} evita que otro sitio dispare la cookie en un POST cruzado. \texttt{Secure} en producción impide enviarla por HTTP. \texttt{HttpOnly} queda en falso porque \texttt{@supabase/ssr} necesita que el navegador lea la cookie para mantener la misma sesión que el servidor. El riesgo residual es un script inyectado en la página: podría leer esa cookie. Por eso el sitio no inserta HTML de terceros en el formulario de acceso y la clave de servicio de Supabase no está en el repositorio ni en el navegador. Sin esa clave, un script no puede saltarse las políticas de fila ni leer el hash de las contraseñas.
+
+\subsection{El formulario no revela si el correo existe}
+
+Si el correo o la contraseña fallan, la respuesta es siempre ``Correo o contraseña incorrectos.'' El mismo texto se usa cuando el formato es inválido. Crear una cuenta que ya existe tampoco dice ``este correo está registrado'': dice que no se pudo crear y que, si ya existe, se entre con la contraseña.
+
+La contraseña aceptada tiene entre 8 y 72 caracteres. El tope de 72 sigue el límite con el que Auth aplica el hash.
+
+\subsection{La cuenta propia exige una sesión válida}
+
+\texttt{/cuenta} redirige a \texttt{/ingresar} cuando \texttt{getUser()} no devuelve usuario. Quien ya tiene sesión y abre \texttt{/ingresar} vuelve a \texttt{/cuenta}. Cerrar sesión llama a \texttt{signOut()} y borra la cookie de este navegador.
+
+No hay parámetro \texttt{next} ni otra URL externa después del acceso. El destino es fijo: \texttt{/cuenta}. No hay redirección abierta.
+
+\subsection{El avance de cada certificación pertenece a una sola cuenta}
+
+Las lecturas y los exámenes se guardan primero en el navegador, para que el estudio no dependa de la red. Si hay sesión, el sitio envía ese avance a la tabla \texttt{certification\_progress}, una fila por usuario y por certificación. El identificador lo pone el servidor con \texttt{getUser()}; el formulario no puede elegir la cuenta de otra persona. Antes de escribir, el servidor acepta solo certificaciones que existen en el sitio y descarta claves, puntajes o textos que no caben en un resultado de examen.
+
+Esa tabla ya está en el proyecto, con políticas de fila: leer, crear y actualizar únicamente cuando \texttt{auth.uid()} es el titular. Comprobado con la clave publicable, sin sesión: una lectura no devuelve filas y un intento de escribir es rechazado por la política de fila. El script queda en \texttt{supabase/certification\_progress.sql}. Si la persona no ha entrado, el avance sigue en el navegador y no se publica a otras cuentas.
+
+\subsection{La clave de servicio no forma parte de la aplicación}
+
+En \texttt{.env.local} solo están la URL del proyecto y la clave publicable. El archivo está cubierto por \texttt{.env*} en \texttt{.gitignore}. No hay clave \texttt{service\_role}. Sin ella, el código de este sitio no puede desactivar políticas ni leer por encima de lo que Auth y las políticas de fila permitan a la clave publicable.
+
+\section{Lo que este repositorio no puede garantizar}
+
+Las políticas de nivel de fila (RLS) viven en el proyecto de Supabase, no en Next.js. Desde aquí no se activan: no tenemos la clave de servicio y no debe pegarse en el sitio. Comprobado con la clave publicable:
+
+\begin{itemize}[leftmargin=1.2em]
+  \item Auth rechaza una contraseña incorrecta con \texttt{invalid\_credentials}.
+  \item \texttt{public.todos} no existe.
+  \item \texttt{certification\_progress} existe y rechaza una escritura sin sesión.
+  \item El catálogo abierto de la API REST no se entrega con esa clave (respuesta 401 en la raíz).
+\end{itemize}
+
+Eso no es una auditoría de todas las tablas. Cualquier tabla nueva en el esquema \texttt{public} tiene que nacer con RLS activo y sin políticas para el rol anónimo, salvo la que se quiera publicar a propósito. La confirmación de correo, la protección contra contraseñas filtradas y el límite de intentos de Auth se configuran en el panel del proyecto. Si la confirmación está activa, el sitio no abre sesión hasta que la persona confirme: lo dice en pantalla y no inventa una sesión local.
+
+\section{Cómo queda el argumento}
+
+El sitio no es el almacén de las contraseñas. Es un cliente que presenta el correo, entrega la contraseña una vez a Auth y después solo conserva tokens de sesión. Esos tokens se renuevan en el proxy, no se cachean en una respuesta compartida y no se aceptan como prueba de identidad hasta que Auth los confirma. La clave que viaja al navegador es la publicable. La clave que podría ignorar las políticas de la base no está en esta aplicación.
+
+\end{document}
