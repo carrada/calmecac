@@ -48,3 +48,11 @@ certificates/plantilla.pdf
 certificates/*.aux
 certificates/*.log
 certificates/*.out
+
+# documentos internos: la contraseña de prueba no se sube
+documentos/01-usuario-de-prueba.tex
+documentos/01-usuario-de-prueba.pdf
+documentos/*.aux
+documentos/*.log
+documentos/*.out
+documentos/*.toc
