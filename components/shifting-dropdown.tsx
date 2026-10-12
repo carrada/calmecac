@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { useLayoutEffect, useRef, useState } from "react"
+
+import { catalogCourses } from "@/lib/lms/catalog"
 import {
-  FiArrowRight,
   FiBookOpen,
   FiCalendar,
   FiChevronDown,
@@ -119,7 +120,7 @@ function Content({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
-      className="absolute top-[calc(100%+24px)] left-0 z-40 w-[min(24rem,calc(100vw-2.5rem))] rounded-lg border border-line bg-paper p-4 text-ink shadow-[6px_6px_0_0_var(--color-teal)]"
+      className="absolute top-[calc(100%+24px)] left-0 z-40 w-[min(28rem,calc(100vw-2.5rem))] rounded-lg border border-line bg-paper p-4 text-ink shadow-[6px_6px_0_0_var(--color-teal)]"
     >
       <Bridge />
       <Nub selected={selected} />
@@ -178,42 +179,18 @@ function Nub({ selected }: { selected: number }) {
 
 function Certificaciones() {
   return (
-    <div>
-      <div className="flex gap-4">
-        <div>
-          <h3 className="mb-2 text-sm font-medium">Cursos</h3>
-          <Link href="/cursos/piensa-como-un-cfo" className="mb-1 block text-sm text-ink-soft hover:text-teal">
-            Piensa como un CFO
+    <ul>
+      {catalogCourses.map((course) => (
+        <li key={course.slug}>
+          <Link
+            href={`/cursos/${course.slug}`}
+            className="block py-1.5 text-sm font-medium hover:text-teal"
+          >
+            {course.title}
           </Link>
-          <Link href="/cursos" className="block text-sm text-ink-soft hover:text-teal">
-            Catálogo
-          </Link>
-        </div>
-        <div>
-          <h3 className="mb-2 text-sm font-medium">En el módulo</h3>
-          <Link href="/#metodologia" className="mb-1 block text-sm text-ink-soft hover:text-teal">
-            Lectura aplicada
-          </Link>
-          <Link href="/#metodologia" className="block text-sm text-ink-soft hover:text-teal">
-            Examen de repaso
-          </Link>
-        </div>
-        <div>
-          <h3 className="mb-2 text-sm font-medium">Credencial</h3>
-          <Link href="/cursos/piensa-como-un-cfo" className="mb-1 block text-sm text-ink-soft hover:text-teal">
-            Habilidad práctica
-          </Link>
-          <Link href="/cursos" className="block text-sm text-ink-soft hover:text-teal">
-            Empieza esta semana
-          </Link>
-        </div>
-      </div>
-
-      <Link href="/cursos" className="mt-4 ml-auto flex w-fit items-center gap-1 text-sm font-semibold text-teal">
-        <span>Explorar certificaciones</span>
-        <FiArrowRight />
-      </Link>
-    </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -221,21 +198,21 @@ function Membresia() {
   return (
     <div className="grid grid-cols-3 gap-4 divide-x divide-line">
       <Link
-        href="/cursos"
+        href="/membresia"
         className="flex w-full flex-col items-center justify-center py-2 text-ink-soft transition-colors hover:text-ink"
       >
         <FiBookOpen className="mb-2 text-xl text-teal" />
-        <span className="text-xs">Low-ticket</span>
+        <span className="text-xs">Qué incluye</span>
       </Link>
       <Link
-        href="/#membresia"
+        href="/membresia#precio"
         className="flex w-full flex-col items-center justify-center py-2 text-ink-soft transition-colors hover:text-ink"
       >
         <FiUsers className="mb-2 text-xl text-teal" />
-        <span className="text-xs">Membresía</span>
+        <span className="text-xs">Precio</span>
       </Link>
       <Link
-        href="/#cierre"
+        href="/membresia"
         className="flex w-full flex-col items-center justify-center py-2 text-ink-soft transition-colors hover:text-ink"
       >
         <FiCalendar className="mb-2 text-xl text-teal" />
@@ -248,37 +225,39 @@ function Membresia() {
 function Metodologia() {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2">
-        <Link href="/#metodologia">
-          <div className="mb-2 h-14 w-full rounded bg-teal" />
-          <h4 className="mb-0.5 text-sm font-medium">Unidad y módulo</h4>
-          <p className="text-xs text-ink-soft">
-            Bloques cortos de lectura. Cada uno cubre una habilidad que puedes usar.
-          </p>
-        </Link>
-        <Link href="/#membresia">
-          <div className="mb-2 h-14 w-full rounded bg-amber" />
-          <h4 className="mb-0.5 text-sm font-medium">Sala real</h4>
-          <p className="text-xs text-ink-soft">
-            La membresía te sienta en eventos presenciales de alto nivel.
-          </p>
-        </Link>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-        <Link href="/#quienes-somos" className="text-sm font-semibold text-ink-soft hover:text-teal">
-          Quiénes somos
-        </Link>
-        <Link href="/#metodologia" className="flex w-fit items-center gap-1 text-sm font-semibold text-teal">
-          <span>Ver el método</span>
-          <FiArrowRight />
-        </Link>
-      </div>
+      <ul className="space-y-1">
+        <li>
+          <Link href="/como-funciona" className="block py-1.5 text-sm font-medium hover:text-teal">
+            Cómo funciona
+          </Link>
+        </li>
+        <li>
+          <Link href="/como-estudiar" className="block py-1.5 text-sm font-medium hover:text-teal">
+            Cómo estudiar
+          </Link>
+        </li>
+        <li>
+          <Link href="/reglas-del-examen" className="block py-1.5 text-sm font-medium hover:text-teal">
+            Reglas del examen
+          </Link>
+        </li>
+        <li>
+          <Link href="/quienes-somos" className="block py-1.5 text-sm font-medium hover:text-teal">
+            Quiénes somos
+          </Link>
+        </li>
+        <li>
+          <Link href="/soporte" className="block py-1.5 text-sm font-medium hover:text-teal">
+            Soporte
+          </Link>
+        </li>
+      </ul>
     </div>
   )
 }
 
 const TABS = [
-  { title: "Certificaciones", Component: Certificaciones },
+  { title: "Cursos", Component: Certificaciones },
   { title: "Membresía", Component: Membresia },
-  { title: "Metodología", Component: Metodologia },
+  { title: "Cómo funciona", Component: Metodologia },
 ].map((tab, idx) => ({ ...tab, id: idx + 1 }))

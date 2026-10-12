@@ -13,6 +13,8 @@ export async function gradeQuiz(input: {
   moduleSlug: string
   quizIndex: number
   answers: Record<string, number>
+  /** Salir de la página cerró el intento. No aprueba y no revela la clave. */
+  closed?: boolean
 }): Promise<GradeResponse> {
   const found = getModuleContent(
     input.courseSlug,
@@ -30,6 +32,8 @@ export async function gradeQuiz(input: {
 
   for (const question of quiz.questions) {
     const chosen = input.answers[question.id]
+    const blank = chosen === -1 || (input.closed && chosen == null)
+    if (blank) continue
     if (
       typeof chosen !== "number" ||
       !Number.isInteger(chosen) ||
@@ -44,13 +48,15 @@ export async function gradeQuiz(input: {
   }
 
   const results = quiz.questions.map((question) => {
-    const chosen = input.answers[question.id] ?? 0
+    const raw = input.answers[question.id]
+    const chosen = raw === -1 || raw == null ? -1 : raw
+    const correct = chosen === question.answer
     return {
       id: question.id,
       chosen,
-      answer: question.answer,
-      correct: chosen === question.answer,
-      explanation: question.explanation,
+      answer: input.closed ? -1 : question.answer,
+      correct,
+      explanation: input.closed ? "" : question.explanation,
     }
   })
   const correct = results.filter((result) => result.correct).length
@@ -60,7 +66,8 @@ export async function gradeQuiz(input: {
     ok: true,
     correct,
     total,
-    passed: isPassing(correct, total),
+    passed: input.closed ? false : isPassing(correct, total),
+    closed: Boolean(input.closed),
     results,
   }
 }

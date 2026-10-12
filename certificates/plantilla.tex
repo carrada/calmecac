@@ -1,0 +1,66 @@
+\documentclass[12pt]{article}
+
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\usepackage[landscape,a4paper,margin=0pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+\definecolor{teal}{HTML}{008080}
+\definecolor{scarlet}{HTML}{FF2400}
+\definecolor{amber}{HTML}{FFBF00}
+\definecolor{ink}{HTML}{102120}
+\definecolor{paper}{HTML}{F4F7F6}
+
+\setmainfont{Poppins}[
+  Path = {../Poppins,Protest_Guerrilla/Poppins/},
+  Extension = .ttf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  ItalicFont = *-Italic,
+  BoldItalicFont = *-BoldItalic
+]
+\newfontfamily\displayfont[
+  Path = ../Protest_Guerrilla/,
+  Extension = .ttf,
+  UprightFont = ProtestGuerrilla-Regular
+]{Protest Guerrilla}
+
+\pagestyle{empty}
+
+\newcommand{\Curso}{}
+\newcommand{\Calificacion}{}
+\newcommand{\Serie}{}
+\input{datos.tex}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[paper] (current page.south west) rectangle (current page.north east);
+  \draw[teal, line width=3.2pt]
+    ([shift={(1.15cm,1.15cm)}]current page.south west)
+    rectangle
+    ([shift={(-1.15cm,-1.15cm)}]current page.north east);
+  \draw[amber, line width=1.1pt]
+    ([shift={(1.45cm,1.45cm)}]current page.south west)
+    rectangle
+    ([shift={(-1.45cm,-1.45cm)}]current page.north east);
+\end{tikzpicture}
+
+\vspace*{\fill}
+\begin{center}
+  \includegraphics[height=3.15cm]{../public/brand/emblem.png}\\[0.85em]
+  {\displayfont\fontsize{34}{38}\selectfont\color{ink} Certificado}\\[0.55em]
+  {\large\color{teal} CALMECAC · Escuela de formación}\\[1.35em]
+  {\Large\color{ink} Se certifica la conclusión del curso}\\[0.7em]
+  {\displayfont\fontsize{22}{28}\selectfont\color{teal}\Curso}\\[1.5em]
+  \begin{tabular}{@{}c@{\hspace{2.6cm}}c@{}}
+    {\small\color{teal}\textbf{Calificación}} &
+    {\small\color{teal}\textbf{Número de serie}} \\[0.35em]
+    {\Large\color{ink}\Calificacion} &
+    {\Large\color{ink}\Serie} \\
+  \end{tabular}
+\end{center}
+\vspace*{\fill}
+\end{document}

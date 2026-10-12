@@ -40,7 +40,7 @@ function sanitizeQuiz(value: unknown): SavedQuiz | null {
     const chosen = Number(row.chosen)
     const answer = Number(row.answer)
     if (!id || !Number.isInteger(chosen) || !Number.isInteger(answer)) continue
-    if (chosen < 0 || chosen > 20 || answer < 0 || answer > 20) continue
+    if (chosen < -1 || chosen > 20 || answer < -1 || answer > 20) continue
     cleanResults.push({
       id,
       chosen,
@@ -49,10 +49,12 @@ function sanitizeQuiz(value: unknown): SavedQuiz | null {
       explanation: typeof row.explanation === "string" ? row.explanation.slice(0, 500) : "",
     })
   }
+  const closed = quiz.closed === true
   return {
     correct,
     total,
-    passed: isPassing(correct, total),
+    passed: closed ? false : isPassing(correct, total),
+    closed,
     results: cleanResults,
   }
 }

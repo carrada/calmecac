@@ -20,7 +20,7 @@ export function SiteHeader() {
             width={900}
             height={184}
             priority
-            className="h-8 w-auto md:h-9"
+            className="h-6 w-auto md:h-7"
           />
         </Link>
         <nav className="hidden justify-self-center md:block">
@@ -32,7 +32,7 @@ export function SiteHeader() {
             href="/cursos"
             className="hidden items-center justify-center rounded-full bg-scarlet px-4 py-2 text-sm font-semibold text-ink hover:bg-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-scarlet md:inline-flex"
           >
-            Explorar certificaciones
+            Certificaciones gratis
           </Link>
           <MobileNav />
         </div>

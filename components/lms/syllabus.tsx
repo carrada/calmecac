@@ -12,7 +12,7 @@ export function Syllabus({
   active,
 }: {
   syllabus: SyllabusData
-  active?: { unit: string; module: string }
+  active?: { unit: string; module: string; section?: string }
 }) {
   const { progress } = useCourseProgress()
   const completed = syllabus.units.reduce((total, unit) => {
@@ -55,30 +55,54 @@ export function Syllabus({
                   module.slug,
                   module.quizCount,
                 )
-                const href = `/cursos/${syllabus.courseSlug}/${unit.slug}/${module.slug}`
+                const first = module.sections[0]
+                const href = `/cursos/${syllabus.courseSlug}/${unit.slug}/${module.slug}/${first?.slug ?? "lectura"}`
                 const current =
                   active?.unit === unit.slug && active.module === module.slug
                 return (
                   <li key={module.slug}>
-                    <Link
-                      href={href}
-                      aria-current={current ? "page" : undefined}
-                      className={`block border px-3 py-3 ${
-                        current ? "border-teal bg-paper" : "border-line bg-paper/70 hover:border-teal"
+                    <div
+                      className={`border px-3 py-3 ${
+                        current ? "border-teal bg-paper" : "border-line bg-paper/70"
                       }`}
                     >
-                      <span className="flex items-start justify-between gap-3">
-                        <span className="text-sm font-semibold text-ink">{module.title}</span>
-                        <StatusDot status={status} />
-                      </span>
-                      <span className="mt-1 block text-xs leading-5 text-ink-soft">
-                        {module.durationMinutes} min
-                        {module.quizCount > 0
-                          ? ` · Examen de ${module.questionCount}`
-                          : ""}
-                        {` · ${statusLabel(status, module.quizCount)}`}
-                      </span>
-                    </Link>
+                      <Link href={href} className="block hover:text-teal">
+                        <span className="flex items-start justify-between gap-3">
+                          <span className="text-sm font-semibold text-ink">{module.title}</span>
+                          <StatusDot status={status} />
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-ink-soft">
+                          {module.durationMinutes} min
+                          {module.quizCount > 0
+                            ? ` · Examen de ${module.questionCount}`
+                            : ""}
+                          {` · ${statusLabel(status, module.quizCount)}`}
+                        </span>
+                      </Link>
+                      {module.sections.length > 0 ? (
+                        <ol className="mt-3 space-y-1 border-t border-line pt-2">
+                          {module.sections.map((section) => {
+                            const sectionCurrent =
+                              current && active?.section === section.slug
+                            return (
+                              <li key={section.slug}>
+                                <Link
+                                  href={`/cursos/${syllabus.courseSlug}/${unit.slug}/${module.slug}/${section.slug}`}
+                                  aria-current={sectionCurrent ? "page" : undefined}
+                                  className={`block py-1 text-xs leading-5 ${
+                                    sectionCurrent
+                                      ? "font-semibold text-teal"
+                                      : "text-ink-soft hover:text-ink"
+                                  }`}
+                                >
+                                  {section.title}
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      ) : null}
+                    </div>
                   </li>
                 )
               })}

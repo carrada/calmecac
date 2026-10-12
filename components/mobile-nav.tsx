@@ -5,29 +5,15 @@ import { usePathname } from "next/navigation"
 import { useEffect, useId, useRef, useState } from "react"
 import { AnimatePresence, motion } from "motion/react"
 
-const groups = [
-  {
-    title: "Certificaciones",
-    links: [
-      { href: "/cursos/piensa-como-un-cfo", label: "Piensa como un CFO" },
-      { href: "/cursos", label: "Catálogo" },
-    ],
-  },
-  {
-    title: "Membresía",
-    links: [
-      { href: "/cursos", label: "Low-ticket" },
-      { href: "/#membresia", label: "Membresía" },
-      { href: "/#cierre", label: "Eventos" },
-    ],
-  },
-  {
-    title: "Metodología",
-    links: [
-      { href: "/#metodologia", label: "Cómo se estudia" },
-      { href: "/#quienes-somos", label: "Quiénes somos" },
-    ],
-  },
+import { catalogCourses } from "@/lib/lms/catalog"
+
+const links = [
+  { href: "/membresia", label: "Membresía" },
+  { href: "/como-funciona", label: "Cómo funciona" },
+  { href: "/como-estudiar", label: "Cómo estudiar" },
+  { href: "/reglas-del-examen", label: "Reglas del examen" },
+  { href: "/quienes-somos", label: "Quiénes somos" },
+  { href: "/soporte", label: "Soporte" },
 ]
 
 export function MobileNav() {
@@ -128,55 +114,54 @@ export function MobileNav() {
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-paper px-5 py-5 text-ink shadow-[0_16px_40px_rgb(16_33_32/0.18)]"
-              initial={{ opacity: 0, y: -12 }}
+              className="absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-line bg-paper px-5 py-2 text-ink"
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <p id={titleId} className="sr-only">
                 Menú
               </p>
-              <nav aria-label="Secciones" className="space-y-6">
-                {groups.map((group) => (
-                  <div key={group.title}>
-                    <p className="text-xs font-semibold tracking-[0.18em] text-teal uppercase">
-                      {group.title}
-                    </p>
-                    <ul className="mt-2">
-                      {group.links.map((link) => (
-                        <li key={link.href + link.label} className="border-b border-line">
-                          <Link
-                            href={link.href}
-                            className="block py-3 text-base font-medium text-ink"
-                            onClick={() => setOpen(false)}
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+              <nav aria-label="Secciones">
+                <p className="pt-3 text-xs font-semibold tracking-[0.16em] text-teal uppercase">
+                  Cursos
+                </p>
+                <ul>
+                  {catalogCourses.map((course) => (
+                    <li key={course.slug}>
+                      <Link
+                        href={`/cursos/${course.slug}`}
+                        className="block py-3.5 text-base text-ink"
+                        onClick={() => setOpen(false)}
+                      >
+                        {course.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="border-t border-line">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="block py-3.5 text-base text-ink"
+                        onClick={() => setOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </nav>
-              <div className="mt-6 flex gap-4 border-t border-line pt-4 text-sm font-semibold">
+              <div className="flex gap-5 border-t border-line py-4 text-sm font-semibold">
                 <Link href="/ingresar" className="text-teal" onClick={() => setOpen(false)}>
                   Entrar
                 </Link>
                 <Link href="/registro" className="text-ink" onClick={() => setOpen(false)}>
                   Crear cuenta
                 </Link>
-                <Link href="/cuenta" className="text-ink" onClick={() => setOpen(false)}>
-                  Mi cuenta
-                </Link>
               </div>
-              <Link
-                href="/cursos"
-                className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-scarlet px-5 py-3 text-sm font-semibold text-ink"
-                onClick={() => setOpen(false)}
-              >
-                Explorar certificaciones
-              </Link>
             </motion.div>
           </>
         ) : null}

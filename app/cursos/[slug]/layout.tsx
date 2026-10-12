@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 
 import { ProgressProvider } from "@/components/lms/progress-provider"
+import { catalogCourses } from "@/lib/lms/catalog"
 import { getCourse, listCourses } from "@/lib/lms/courses"
 
 export const instant = false
@@ -17,8 +18,10 @@ export default async function CourseLayout({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+  const listed = catalogCourses.some((course) => course.slug === slug)
   const course = getCourse(slug)
-  if (!course) notFound()
+  if (!course && !listed) notFound()
+  if (!course) return children
 
   return <ProgressProvider courseSlug={course.slug}>{children}</ProgressProvider>
 }

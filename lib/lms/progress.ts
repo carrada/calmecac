@@ -4,6 +4,8 @@ export type SavedQuiz = {
   correct: number
   total: number
   passed: boolean
+  /** El intento se cerró por salir de la página. No aprueba. */
+  closed?: boolean
   results: Array<{
     id: string
     chosen: number

@@ -10,7 +10,7 @@ import { Solution } from "@/components/landing/solution"
 export const metadata: Metadata = {
   title: { absolute: "CALMECAC" },
   description:
-    "Certificaciones prácticas a bajo costo y una membresía con cursos y networking presencial para el área económico-administrativa.",
+    "CALMECAC: certificaciones gratis y una membresía de $50.00 MXN el primer mes y $350.00 MXN el segundo.",
 }
 
 export default function HomePage() {

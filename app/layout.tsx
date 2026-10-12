@@ -29,12 +29,12 @@ export const metadata: Metadata = {
     template: "CALMECAC · %s",
   },
   description:
-    "Certificaciones low-ticket y membresía con networking presencial para estudiantes del área económico-administrativa.",
+    "Certificaciones gratis y una membresía de $50.00 MXN el primer mes y $350.00 MXN el segundo.",
   openGraph: {
     siteName: "CALMECAC",
     title: "CALMECAC",
     description:
-      "Certificaciones low-ticket y membresía con networking presencial para estudiantes del área económico-administrativa.",
+      "Certificaciones gratis y una membresía de $50.00 MXN el primer mes y $350.00 MXN el segundo.",
   },
 }
 

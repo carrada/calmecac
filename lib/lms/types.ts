@@ -33,6 +33,7 @@ export type CourseModule = {
   summary: string
   durationMinutes: number
   blocks: ContentBlock[]
+  sections: SectionOutline[]
 }
 
 export type CourseUnit = {
@@ -53,6 +54,12 @@ export type Course = {
   units: CourseUnit[]
 }
 
+export type SectionOutline = {
+  slug: string
+  title: string
+  kind: "reading" | "quiz"
+}
+
 export type ModuleOutline = {
   slug: string
   title: string
@@ -60,6 +67,7 @@ export type ModuleOutline = {
   durationMinutes: number
   quizCount: number
   questionCount: number
+  sections: SectionOutline[]
 }
 
 export type UnitOutline = {
@@ -100,6 +108,7 @@ export function toSyllabus(course: Course): SyllabusData {
         durationMinutes: module.durationMinutes,
         quizCount: quizCount(module),
         questionCount: questionCount(module),
+        sections: module.sections,
       })),
     })),
   }

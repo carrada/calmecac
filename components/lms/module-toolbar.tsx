@@ -10,12 +10,14 @@ export function ModuleToolbar({
   unitSlug,
   moduleSlug,
   quizCount,
+  showReading = false,
   previous,
   next,
 }: {
   unitSlug: string
   moduleSlug: string
   quizCount: number
+  showReading?: boolean
   previous: { href: string; title: string } | null
   next: { href: string; title: string } | null
 }) {
@@ -31,13 +33,17 @@ export function ModuleToolbar({
           : "La lectura y el examen cuentan por separado. El módulo cierra cuando la lectura está marcada y, si hay examen, está aprobado."}
       </p>
       <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="button"
-          onClick={() => setReading(unitSlug, moduleSlug, !readingDone)}
-          className="inline-flex rounded-full border border-teal px-5 py-3 text-sm font-semibold text-ink hover:bg-teal hover:text-paper"
-        >
-          {readingDone ? "Lectura marcada · Deshacer" : "Terminé la lectura"}
-        </button>
+        {showReading ? (
+          <button
+            type="button"
+            onClick={() => setReading(unitSlug, moduleSlug, !readingDone)}
+            className="inline-flex rounded-full border border-teal px-5 py-3 text-sm font-semibold text-ink hover:bg-teal hover:text-paper"
+          >
+            {readingDone ? "Lectura marcada · Deshacer" : "Terminé la lectura"}
+          </button>
+        ) : (
+          <span />
+        )}
         <div className="flex flex-wrap gap-4 text-sm font-semibold">
           {previous ? (
             <Link href={previous.href} className="text-ink-soft hover:text-ink">

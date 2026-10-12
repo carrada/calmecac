@@ -5,6 +5,7 @@ import path from "node:path"
 import { cache } from "react"
 
 import { parseModuleSource, readNumber, readString } from "./parse"
+import { moduleSections } from "./sections"
 import type { Course, CourseModule, CourseUnit } from "./types"
 
 const COURSES_DIR = path.join(process.cwd(), "content", "courses")
@@ -67,13 +68,32 @@ function loadModule(filePath: string, fileName: string): CourseModule {
   const { data, blocks } = parseModuleSource(raw, filePath)
   const order = readNumber(data, "order", orderFromName(slug))
 
+  const title = readString(data, "title", titleFromSlug(slug))
+  const summary = readString(data, "summary")
+  const durationMinutes = readNumber(data, "durationMinutes", 10)
+  const draft = { title, blocks }
+  const sections = moduleSections({
+    slug,
+    order,
+    title,
+    summary,
+    durationMinutes,
+    blocks,
+    sections: [],
+  }).map((section) => ({
+    slug: section.slug,
+    title: section.title,
+    kind: section.kind,
+  }))
+
   return {
     slug,
     order,
-    title: readString(data, "title", titleFromSlug(slug)),
-    summary: readString(data, "summary"),
-    durationMinutes: readNumber(data, "durationMinutes", 10),
+    title,
+    summary,
+    durationMinutes,
     blocks,
+    sections,
   }
 }
 
@@ -177,6 +197,21 @@ export function listModuleParams() {
         unit: unit.slug,
         module: module.slug,
       })),
+    ),
+  )
+}
+
+export function listSectionParams() {
+  return listCourses().flatMap((course) =>
+    course.units.flatMap((unit) =>
+      unit.modules.flatMap((module) =>
+        module.sections.map((section) => ({
+          slug: course.slug,
+          unit: unit.slug,
+          module: module.slug,
+          section: section.slug,
+        })),
+      ),
     ),
   )
 }

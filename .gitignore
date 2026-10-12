@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# certificado: caché de LaTeX y auxiliares de compilación
+certificates/.tex-cache/
+certificates/datos.tex
+certificates/plantilla.pdf
+certificates/*.aux
+certificates/*.log
+certificates/*.out

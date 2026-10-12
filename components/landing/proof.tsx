@@ -11,8 +11,8 @@ const steps = [
   },
   {
     number: "03",
-    title: "Sala real",
-    text: "La membresía te sienta en eventos presenciales con gente que ya toma decisiones. El certificado abre la conversación; el contacto la sostiene.",
+    title: "La red",
+    text: "Con la membresía entras a eventos, visitas y una asesoría 1:1. El curso gratis te prepara para llegar con algo que decir.",
   },
 ]
 
@@ -22,16 +22,29 @@ const seats = [
   "Egresado de contaduría",
 ]
 
-export function Proof() {
+export function Proof({
+  asPage = false,
+  showSteps = true,
+  showVoices = true,
+}: {
+  asPage?: boolean
+  showSteps?: boolean
+  showVoices?: boolean
+}) {
+  const Title = asPage && showSteps ? "h1" : "h2"
+  const VoicesTitle = asPage && !showSteps ? "h1" : "h3"
+
   return (
     <section id="metodologia" className="scroll-mt-28 bg-paper-2">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
+        {showSteps ? (
+          <>
         <p className="text-xs font-semibold tracking-[0.22em] text-teal uppercase">
           Cómo se estudia
         </p>
-        <h2 className="mt-4 max-w-2xl font-serif text-3xl leading-tight text-ink sm:text-4xl">
-          Método corto. Prueba incluida. Sala después.
-        </h2>
+        <Title className="mt-4 max-w-2xl font-serif text-3xl leading-tight text-ink sm:text-4xl">
+          Método corto. Prueba incluida. La red después.
+        </Title>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {steps.map((step) => (
             <li key={step.number} className="border-t border-teal pt-5">
@@ -41,9 +54,14 @@ export function Proof() {
             </li>
           ))}
         </ol>
+          </>
+        ) : null}
 
-        <div className="mt-16">
-          <h3 className="font-serif text-2xl text-ink">Voces de la primera generación</h3>
+        {showVoices ? (
+        <div className={showSteps ? "mt-16" : ""}>
+          <VoicesTitle className="font-serif text-2xl text-ink sm:text-3xl">
+            Voces de la primera generación
+          </VoicesTitle>
           <p className="mt-2 max-w-xl text-sm leading-6 text-ink-soft">
             Estos tres lugares quedan listos para testimonios reales. Todavía no
             hay citas publicadas.
@@ -63,6 +81,7 @@ export function Proof() {
             ))}
           </ul>
         </div>
+        ) : null}
       </div>
     </section>
   )

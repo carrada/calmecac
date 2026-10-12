@@ -37,13 +37,15 @@ const colors = [
   },
 ]
 
-export function About() {
+export function About({ asPage = false }: { asPage?: boolean }) {
+  const Title = asPage ? "h1" : "h2"
+
   return (
     <section id="quienes-somos" className="scroll-mt-28 border-b border-line">
       <div className="mx-auto max-w-6xl px-5 py-16 lg:py-20">
-        <h2 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
+        <Title className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
           Quiénes somos
-        </h2>
+        </Title>
 
         <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-ink-soft">
           <p>

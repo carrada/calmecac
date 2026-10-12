@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { Reading } from "@/components/lms/reading"
 import { Syllabus } from "@/components/lms/syllabus"
+import { catalogCourses } from "@/lib/lms/catalog"
 import { getCourse } from "@/lib/lms/courses"
 import { flattenModules, toSyllabus } from "@/lib/lms/types"
 
@@ -16,8 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const course = getCourse(slug)
-  if (!course) return { title: "Curso" }
-  return { title: course.title, description: course.summary }
+  if (course) return { title: course.title, description: course.summary }
+  const listed = catalogCourses.find((item) => item.slug === slug)
+  if (listed) return { title: listed.title, description: listed.focus }
+  return { title: "Curso" }
 }
 
 export default async function CoursePage({
@@ -27,7 +30,37 @@ export default async function CoursePage({
 }) {
   const { slug } = await params
   const course = getCourse(slug)
-  if (!course) notFound()
+  if (!course) {
+    const listed = catalogCourses.find((item) => item.slug === slug)
+    if (!listed) notFound()
+    return (
+      <article className="mx-auto max-w-3xl px-5 py-14">
+        <p className="text-sm text-ink-soft">
+          <Link href="/cursos" className="hover:text-ink">
+            Cursos
+          </Link>
+        </p>
+        <p className="mt-6 w-fit bg-scarlet px-2 py-1 text-xs font-semibold tracking-[0.16em] text-ink uppercase">
+          Certificación gratuita
+        </p>
+        <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
+          {listed.title}
+        </h1>
+        <p className="mt-4 text-lg leading-8 text-ink-soft">{listed.focus}</p>
+        <p className="mt-4 text-sm font-semibold text-ink">
+          Duración: {listed.duration}
+        </p>
+        <ol className="mt-8 space-y-3 text-base leading-7 text-ink">
+          {listed.units.map((unit, index) => (
+            <li key={unit} className="flex gap-3">
+              <span className="font-semibold text-teal">{index + 1}.</span>
+              <span>{unit}</span>
+            </li>
+          ))}
+        </ol>
+      </article>
+    )
+  }
 
   const first = flattenModules(course)[0]
   const moduleCount = course.units.reduce(
@@ -40,7 +73,7 @@ export default async function CoursePage({
       <div className="min-w-0">
         <p className="text-sm text-ink-soft">
           <Link href="/cursos" className="hover:text-ink">
-            Certificaciones
+            Cursos
           </Link>
         </p>
         <p className="mt-6 w-fit bg-scarlet px-2 py-1 text-xs font-semibold tracking-[0.16em] text-ink uppercase">
@@ -53,9 +86,18 @@ export default async function CoursePage({
         <p className="mt-4 text-sm text-ink">
           {course.units.length} unidades · {moduleCount} módulos
         </p>
+        <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-soft">
+          Entra para que el avance quede en tu cuenta. Cada examen muestra una
+          pregunta, dura 45 segundos y se cierra si sales de la página tres
+          veces.{" "}
+          <Link href="/reglas-del-examen" className="font-semibold text-teal hover:underline">
+            Reglas del examen
+          </Link>
+          .
+        </p>
         {first ? (
           <Link
-            href={`/cursos/${course.slug}/${first.unit.slug}/${first.module.slug}`}
+            href={`/cursos/${course.slug}/${first.unit.slug}/${first.module.slug}/${first.module.sections[0]?.slug ?? "lectura"}`}
             className="mt-8 inline-flex rounded-full bg-scarlet px-5 py-3 text-sm font-semibold text-ink hover:bg-amber"
           >
             Empezar por {first.module.title}

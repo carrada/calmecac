@@ -126,8 +126,8 @@ export default function PrivacyNoticePage() {
         Los datos se tratan para crear y administrar la cuenta; prestar los
         cursos y el acceso a módulos; aplicar exámenes de repaso; calcular y
         conservar el progreso; emitir, negar, corregir o revocar certificaciones
-        y constancias privadas de {brand}; cobrar membresías o productos
-        low-ticket; facturar cuando el titular lo pida; gestionar el cupo y el
+        y constancias privadas de {brand}; cobrar la membresía; facturar cuando
+        el titular lo pida; gestionar el cupo y el
         acceso a eventos presenciales y a los pases de invitados; atender
         solicitudes, quejas y derechos; prevenir fraude, suplantación y abuso; y
         cumplir obligaciones legales.

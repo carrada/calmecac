@@ -1,12 +1,15 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { gradeQuiz } from "@/lib/lms/grade"
 import type { QuizQuestionPublic } from "@/lib/lms/types"
 import { PASSING_RATIO } from "@/lib/lms/progress"
 
 import { useCourseProgress } from "./progress-provider"
+
+const SECONDS_PER_QUESTION = 45
+const MAX_LEAVES = 3
 
 export function Quiz({
   unitSlug,
@@ -21,41 +24,13 @@ export function Quiz({
 }) {
   const { courseSlug, progress, saveQuiz, clearQuiz } = useCourseProgress()
   const saved = progress.quizzes[`${unitSlug}/${moduleSlug}#${quizIndex}`]
-  const [selected, setSelected] = useState<Record<string, number>>({})
-  const [error, setError] = useState("")
-  const [pending, setPending] = useState(false)
-
-  const answered = questions.every((question) => selected[question.id] != null)
+  const [attempt, setAttempt] = useState(0)
   const percent = Math.round(PASSING_RATIO * 100)
-
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setError("")
-    setPending(true)
-    const result = await gradeQuiz({
-      courseSlug,
-      unitSlug,
-      moduleSlug,
-      quizIndex,
-      answers: selected,
-    })
-    setPending(false)
-    if (!result.ok) {
-      setError(result.error)
-      return
-    }
-    saveQuiz(unitSlug, moduleSlug, quizIndex, {
-      correct: result.correct,
-      total: result.total,
-      passed: result.passed,
-      results: result.results,
-    })
-  }
 
   return (
     <section className="my-10 border border-line bg-paper-2 p-5 sm:p-6">
       <p className="text-xs font-semibold tracking-[0.16em] text-teal uppercase">
-        Examen de repaso · {percent}% para aprobar
+        Examen de repaso · {percent}% para aprobar · {SECONDS_PER_QUESTION} s por pregunta
       </p>
       {saved ? (
         <QuizReview
@@ -63,56 +38,246 @@ export function Quiz({
           saved={saved}
           onRetry={() => {
             clearQuiz(unitSlug, moduleSlug, quizIndex)
-            setSelected({})
-            setError("")
+            setAttempt((value) => value + 1)
           }}
         />
       ) : (
-        <form onSubmit={onSubmit} className="mt-5 space-y-6">
-          {questions.map((question, questionIndex) => (
-            <fieldset key={question.id} className="space-y-3">
-              <legend className="text-base font-semibold text-ink">
-                {questionIndex + 1}. {question.prompt}
-              </legend>
-              {question.choices.map((choice, choiceIndex) => (
-                <label
-                  key={`${question.id}-${choiceIndex}`}
-                  className="flex cursor-pointer gap-3 border border-line bg-paper px-3 py-3 text-sm leading-6 text-ink has-[:checked]:border-teal"
-                >
-                  <input
-                    type="radio"
-                    name={question.id}
-                    value={choiceIndex}
-                    className="mt-1 accent-teal"
-                    checked={selected[question.id] === choiceIndex}
-                    onChange={() =>
-                      setSelected((current) => ({
-                        ...current,
-                        [question.id]: choiceIndex,
-                      }))
-                    }
-                  />
-                  <span>{choice}</span>
-                </label>
-              ))}
-            </fieldset>
-          ))}
-          {error ? (
-            <p className="border-l-2 border-scarlet pl-3 text-sm font-semibold text-ink">
-              {error}
-            </p>
-          ) : null}
-          <button
-            type="submit"
-            disabled={!answered || pending}
-            className="inline-flex rounded-full bg-scarlet px-5 py-3 text-sm font-semibold text-ink hover:bg-amber disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {pending ? "Revisando…" : "Enviar examen"}
-          </button>
-        </form>
+        <ExamAttempt
+          key={attempt}
+          courseSlug={courseSlug}
+          unitSlug={unitSlug}
+          moduleSlug={moduleSlug}
+          quizIndex={quizIndex}
+          questions={questions}
+          onSave={(quiz) => saveQuiz(unitSlug, moduleSlug, quizIndex, quiz)}
+        />
       )}
     </section>
   )
+}
+
+function ExamAttempt({
+  courseSlug,
+  unitSlug,
+  moduleSlug,
+  quizIndex,
+  questions,
+  onSave,
+}: {
+  courseSlug: string
+  unitSlug: string
+  moduleSlug: string
+  quizIndex: number
+  questions: QuizQuestionPublic[]
+  onSave: (quiz: {
+    correct: number
+    total: number
+    passed: boolean
+    closed?: boolean
+    results: Array<{
+      id: string
+      chosen: number
+      answer: number
+      correct: boolean
+      explanation: string
+    }>
+  }) => void
+}) {
+  const [session] = useState(() => createSession(questions))
+  const [step, setStep] = useState(0)
+  const [seconds, setSeconds] = useState(SECONDS_PER_QUESTION)
+  const [choice, setChoice] = useState<number | null>(null)
+  const [leaves, setLeaves] = useState(0)
+  const [away, setAway] = useState(false)
+  const [error, setError] = useState("")
+  const [pending, setPending] = useState(false)
+  const answersRef = useRef<Record<string, number>>({})
+  const leavesRef = useRef(0)
+  const sentRef = useRef(false)
+  const stepRef = useRef(0)
+  const advancingRef = useRef(false)
+  const question = questions[session.order[step]]
+  const choiceOrder = question ? session.choices[question.id] ?? [] : []
+
+  async function finish(closed: boolean) {
+    if (sentRef.current) return
+    sentRef.current = true
+    setPending(true)
+    setError("")
+    const result = await gradeQuiz({
+      courseSlug,
+      unitSlug,
+      moduleSlug,
+      quizIndex,
+      answers: answersRef.current,
+      closed,
+    })
+    setPending(false)
+    if (!result.ok) {
+      sentRef.current = false
+      setError(result.error)
+      return
+    }
+    onSave({
+      correct: result.correct,
+      total: result.total,
+      passed: result.passed,
+      closed: result.closed,
+      results: result.results,
+    })
+  }
+
+  function recordBlank(questionId: string) {
+    if (answersRef.current[questionId] == null) {
+      answersRef.current = { ...answersRef.current, [questionId]: -1 }
+    }
+  }
+
+  function goNext(closed = false) {
+    if (advancingRef.current || sentRef.current) return
+    advancingRef.current = true
+    const current = questions[session.order[stepRef.current]]
+    if (!current) return
+    recordBlank(current.id)
+    const next = stepRef.current + 1
+    if (closed || next >= session.order.length) {
+      void finish(closed)
+      return
+    }
+    stepRef.current = next
+    setChoice(null)
+    setStep(next)
+    setSeconds(SECONDS_PER_QUESTION)
+    advancingRef.current = false
+  }
+
+  useEffect(() => {
+    if (pending || sentRef.current) return
+    const timer = window.setInterval(() => {
+      setSeconds((current) => (current <= 1 ? 0 : current - 1))
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [pending, step])
+
+  useEffect(() => {
+    if (seconds !== 0) return
+    goNext(false)
+    // goNext reads the latest question through refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seconds])
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (sentRef.current) return
+      if (!document.hidden) {
+        setAway(false)
+        return
+      }
+      setAway(true)
+      leavesRef.current += 1
+      setLeaves(leavesRef.current)
+      if (leavesRef.current >= MAX_LEAVES) goNext(true)
+    }
+    document.addEventListener("visibilitychange", onVisibility)
+    return () => document.removeEventListener("visibilitychange", onVisibility)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  if (!question) return null
+
+  return (
+    <form
+      className="mt-5"
+      onSubmit={(event) => {
+        event.preventDefault()
+        goNext(false)
+      }}
+    >
+      <div className="flex items-center justify-between gap-4 text-sm">
+        <p className="font-semibold text-ink">
+          Pregunta {step + 1} de {session.order.length}
+        </p>
+        <p className={`font-semibold ${seconds <= 10 ? "text-scarlet" : "text-ink"}`}>
+          {seconds} s
+        </p>
+      </div>
+      {leaves > 0 ? (
+        <p className="mt-4 border-l-2 border-scarlet pl-3 text-sm font-semibold text-ink" role="alert">
+          Saliste de esta página {leaves} de {MAX_LEAVES} veces. A la tercera el examen se cierra y no aprueba.
+        </p>
+      ) : null}
+      <fieldset className="mt-5 space-y-3" disabled={pending || away}>
+        <legend className="text-base font-semibold text-ink">{question.prompt}</legend>
+        {choiceOrder.map((choiceIndex) => (
+          <label
+            key={`${question.id}-${choiceIndex}`}
+            className="flex cursor-pointer gap-3 border border-line bg-paper px-3 py-3 text-sm leading-6 text-ink has-[:checked]:border-teal"
+          >
+            <input
+              type="radio"
+              name={question.id}
+              className="mt-1 accent-teal"
+              checked={choice === choiceIndex}
+              onChange={() => {
+                answersRef.current = {
+                  ...answersRef.current,
+                  [question.id]: choiceIndex,
+                }
+                setChoice(choiceIndex)
+              }}
+            />
+            <span>{question.choices[choiceIndex]}</span>
+          </label>
+        ))}
+      </fieldset>
+      {error ? (
+        <p className="mt-4 border-l-2 border-scarlet pl-3 text-sm font-semibold text-ink">
+          {error}
+        </p>
+      ) : null}
+      <button
+        type="submit"
+        disabled={pending || away}
+        className="mt-6 inline-flex rounded-full bg-scarlet px-5 py-3 text-sm font-semibold text-ink hover:bg-amber disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {pending
+          ? "Cerrando…"
+          : step + 1 === session.order.length
+            ? "Enviar examen"
+            : "Siguiente pregunta"}
+      </button>
+      {away ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 px-6 backdrop-blur-md">
+          <p className="max-w-sm bg-paper px-6 py-5 text-center text-base font-semibold text-ink">
+            El examen sigue aquí. Volver a esta pestaña no detiene el reloj.
+          </p>
+        </div>
+      ) : null}
+    </form>
+  )
+}
+
+function createSession(questions: QuizQuestionPublic[]) {
+  return {
+    order: shuffle(questions.map((_, index) => index)),
+    choices: Object.fromEntries(
+      questions.map((question) => [
+        question.id,
+        shuffle(question.choices.map((_, index) => index)),
+      ]),
+    ),
+  }
+}
+
+function shuffle(values: number[]) {
+  const copy = [...values]
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1))
+    const current = copy[index]
+    copy[index] = copy[swap] ?? current
+    copy[swap] = current
+  }
+  return copy
 }
 
 function QuizReview({
@@ -125,6 +290,7 @@ function QuizReview({
     correct: number
     total: number
     passed: boolean
+    closed?: boolean
     results: Array<{
       id: string
       chosen: number
@@ -135,6 +301,25 @@ function QuizReview({
   }
   onRetry: () => void
 }) {
+  if (saved.closed) {
+    return (
+      <div className="mt-5">
+        <p className="font-serif text-2xl text-ink">Este intento se cerró</p>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-ink-soft">
+          Saliste de la página tres veces. El examen no aprueba y no muestra las respuestas.
+          La membresía no anula este cierre.
+        </p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-6 text-sm font-semibold text-teal underline-offset-4 hover:underline"
+        >
+          Volver a intentar
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="mt-5">
       <p className="font-serif text-2xl text-ink">
@@ -165,10 +350,14 @@ function QuizReview({
                       {choice}
                       {isAnswer ? " · Correcta" : ""}
                       {isChosen && !isAnswer ? " · Tu respuesta" : ""}
+                      {isChosen && result?.chosen === -1 ? "" : ""}
                     </li>
                   )
                 })}
               </ul>
+              {result?.chosen === -1 ? (
+                <p className="mt-3 text-sm text-ink-soft">Se acabó el tiempo. Quedó en blanco.</p>
+              ) : null}
               {result?.explanation ? (
                 <p className="mt-3 text-sm leading-6 text-ink-soft">{result.explanation}</p>
               ) : null}

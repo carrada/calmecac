@@ -56,6 +56,8 @@ export default function LegalNoticePage() {
           { href: "#divisibilidad", label: "Divisibilidad e integridad" },
           { href: "#ley", label: "Ley aplicable y jurisdicción" },
           { href: "#contacto", label: "Contacto" },
+          { href: "#autoria", label: "Autoría y reproducción" },
+          { href: "#examenes", label: "Exámenes e inteligencia artificial" },
         ]}
       />
 
@@ -171,13 +173,15 @@ export default function LegalNoticePage() {
 
       <h2 id="membresia">6. Membresía</h2>
       <p>
-        La membresía, cuando se ofrezca, es una licencia personal, temporal,
-        revocable y no transferible de acceso a los cursos y a los beneficios
-        que {brand} describa en ese momento. El catálogo puede crecer o
-        reducirse. Un curso incluido hoy puede salir del catálogo, convertirse
-        en producto separado o archivarse. La membresía no es una renta vitalicia,
-        no es un título de propiedad sobre los contenidos y no obliga a {brand}{" "}
-        a mantener un número mínimo de cursos, de eventos o de sedes.
+        Las certificaciones publicadas no requieren membresía ni cuota. La
+        membresía es una licencia personal, temporal, revocable y no
+        transferible de acceso a los beneficios que {brand} describa en ese
+        momento, entre ellos la red, los eventos, las visitas y la asesoría.
+        El catálogo puede crecer o reducirse. Un beneficio incluido hoy puede
+        salir, cambiar de condiciones o archivarse. La membresía no es una
+        renta vitalicia, no es un título de propiedad sobre los contenidos y
+        no obliga a {brand} a mantener un número mínimo de cursos, de eventos
+        o de sedes.
       </p>
       <p>
         {brand} puede negar, suspender o dar por terminada la membresía ante
@@ -188,15 +192,20 @@ export default function LegalNoticePage() {
         no obtenidos.
       </p>
 
-      <h2 id="precios">7. Precios, pagos y naturaleza low-ticket</h2>
+      <h2 id="precios">7. Precios, pagos y cancelación</h2>
       <p>
-        Los precios publicados pueden cambiar para compras futuras. El pago, una
-        vez procesado, corresponde a una licencia de acceso y no a un resultado.
-        Salvo derecho irrenunciable de consumo que resulte aplicable a una
-        operación concreta, las cuotas de cursos, certificaciones y membresías
-        no son reembolsables por inconformidad pedagógica, por no haber
-        aprobado, por no haber abierto los módulos, por cambio de situación
-        personal o por expectativa distinta sobre el valor de la credencial.
+        Las certificaciones publicadas en el sitio no tienen cuota. La membresía
+        es una sola. Durante la promoción vigente hasta el 31 de diciembre de
+        2026, cuesta $50.00 MXN (cincuenta pesos mexicanos 00/100 M.N.) el
+        primer mes y $350.00 MXN (trescientos cincuenta pesos mexicanos 00/100
+        M.N.) el segundo. Después de
+        esa fecha, el precio publicado puede ser otro para quien se inscriba
+        entonces. El pago, una vez procesado, corresponde a una licencia de
+        acceso y no a un resultado. Salvo derecho irrenunciable de consumo que
+        resulte aplicable a una operación concreta, la cuota de la membresía no
+        es reembolsable por inconformidad pedagógica, por no haber aprobado, por
+        no haber abierto los módulos, por no haber asistido a un evento, por
+        cambio de situación personal o por expectativa distinta sobre la red.
       </p>
       <p>
         Los cargos se entienden autorizados por quien usa el medio de pago.{" "}
@@ -429,6 +438,88 @@ export default function LegalNoticePage() {
         ni modifica este aviso. La respuesta a una consulta es informativa y no
         crea asesoría profesional ni amplía las obligaciones de {brand} más
         allá de este texto.
+      </p>
+
+      <h2 id="autoria">20. Autoría, titularidad y reserva de reproducción</h2>
+      <p>
+        Se hace constar que el código fuente, la arquitectura, la implementación
+        y los demás elementos de programación que integran este sitio web, así
+        como la creación, la estructura, la redacción y los materiales de los
+        cursos publicados en la plataforma, son obra de Cristopher Emiliano
+        Carrada Rodríguez. A dicho autor corresponden, conforme a la Ley Federal
+        del Derecho de Autor, los derechos morales de paternidad, de integridad,
+        de divulgación y de oposición, los cuales son irrenunciables e
+        inalienables, y, en cuanto no medie cesión expresa y por escrito, los
+        derechos patrimoniales de explotación sobre esas obras.
+      </p>
+      <p>
+        Quedan expresamente reservados, en favor de Cristopher Emiliano Carrada
+        Rodríguez y con el alcance que la ley reconoce al autor, los derechos de
+        reproducción, distribución, comunicación pública, puesta a disposición,
+        transformación, adaptación, traducción, compilación, arreglo y cualquier
+        otra forma de uso o explotación, total o parcial, del código del sitio y
+        de los cursos, por cualquier medio, soporte o procedimiento, conocido o
+        por conocerse. Esa reserva comprende el almacenamiento digital, la copia
+        técnica no indispensable para la consulta autorizada, la extracción
+        automatizada y el empleo de la obra para entrenar, ajustar o alimentar
+        sistemas de inteligencia artificial.
+      </p>
+      <p>
+        La licencia de consulta que este aviso concede a la persona usuaria es
+        personal, limitada, revocable, no exclusiva e intransferible, y se
+        agota en el estudio en línea de los contenidos a los que tenga acceso.
+        No autoriza a reproducir, fijar, comunicar públicamente, sublicenciar,
+        revender ni transformar el código ni los cursos, ni a ostentar su
+        autoría. Toda reproducción o explotación no autorizada por escrito por
+        Cristopher Emiliano Carrada Rodríguez constituye una infracción a los
+        derechos de autor y podrá perseguirse por las vías civil, administrativa
+        y penal que correspondan, sin perjuicio de la reparación de los daños y
+        perjuicios.
+      </p>
+      <p>
+        La operación de la plataforma bajo la marca {brand} y la mención del
+        Responsable en las cláusulas anteriores no alteran la autoría aquí
+        declarada. En lo relativo al código de este sitio y a la creación de
+        los cursos, la presente cláusula prevalece sobre cualquier enunciado
+        general de titularidad que pudiera leerse en sentido distinto.
+      </p>
+
+      <h2 id="examenes">21. Exámenes, inteligencia artificial y trampa</h2>
+      <p>
+        Los exámenes de repaso comprueban el desempeño personal de quien
+        presenta. Queda prohibido resolverlos con un sistema de inteligencia
+        artificial, con un buscador, con otra persona, con notas tomadas durante
+        el propio examen o con cualquier medio distinto de lo que la persona ya
+        sepa al empezar. También queda prohibido fotografiar, copiar, dictar o
+        reenviar las preguntas, las opciones o las respuestas.
+      </p>
+      <p>
+        Para ese fin, cada pregunta se presenta aislada, con un límite de 45
+        segundos, en un orden que cambia en cada intento y con las opciones
+        igualmente reordenadas. Salir de la página del examen —incluido cambiar
+        de pestaña o pasar la ventana a segundo plano— se registra. A la
+        tercera salida el intento se cierra, no aprueba y no revela la clave.
+        Esas reglas forman parte de este aviso.
+      </p>
+      <p>
+        La membresía, el pago de cualquier cuota y la antigüedad en la
+        plataforma no autorizan a eludirlas ni atenúan el incumplimiento. Si
+        {brand} estima, de buena fe, que hubo trampa, consulta externa o uso de
+        inteligencia artificial durante un examen, puede, sin perjuicio de lo
+        demás previsto en este aviso: anular el intento; negar o revocar la
+        certificación correspondiente y las que dependan de ese resultado;
+        suspender o cancelar la cuenta; y dar por terminada la membresía, sin
+        reembolso de las cuotas ya pagadas y sin derecho a conservar el acceso
+        a los beneficios que esa membresía otorgaba.
+      </p>
+      <p>
+        La reincidencia, la difusión de reactivos o el uso del examen para
+        entrenar o alimentar un sistema ajeno se consideran incumplimiento
+        grave. {brand} puede conservar el registro del intento cerrado, negar
+        exámenes futuros y ejercer las acciones civiles que correspondan por la
+        reproducción no autorizada de los reactivos. Nada de lo anterior
+        sustituye la responsabilidad que una ley imperativa imponga, ni la
+        limita cuando esa ley lo prohíba.
       </p>
     </article>
   )
